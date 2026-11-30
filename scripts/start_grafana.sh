@@ -32,6 +32,8 @@ http_port = 3000
 [auth.anonymous]
 enabled = true
 org_role = Viewer
+[security]
+allow_embedding = true
 [dashboards]
 default_home_dashboard_path = $R/dashboards/food_safety_realtime_dashboard.json
 [analytics]

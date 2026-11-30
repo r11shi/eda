@@ -65,7 +65,17 @@ dashboards() {
   python streaming/grafana/build_dashboard.py
   pkill -f "bin/grafana server" 2>/dev/null || true; sleep 2
   bash scripts/start_grafana.sh >/dev/null
+  pkill -f "jupyter.lab" 2>/dev/null && sleep 2 || true    # restart so it picks up runtime/jupyter_hub_config.py
   PY="$VENV/bin/python" bash scripts/start_notebooks.sh
+  start_hub
+}
+
+start_hub() {   # the Project Hub: one page for everything, http://localhost:8000
+  cd "$P"; mkdir -p runtime/logs
+  pkill -f scripts/hub_server.py 2>/dev/null || true; sleep 1
+  ( exec setsid nohup "$VENV/bin/python" scripts/hub_server.py 8000 ) > runtime/logs/hub.log 2>&1 &
+  for _ in $(seq 10); do curl -sf http://127.0.0.1:8000/api/status >/dev/null && break; sleep 1; done
+  echo "Project Hub: http://localhost:8000"
 }
 
 stop_stream() {
@@ -82,6 +92,7 @@ banner() {
 
   ===================================================================================
    Everything is running. Open in your Windows browser:
+     PROJECT HUB (everything)  http://localhost:8000
      Guide (read this)         README.html  (double-click it in the project folder)
      Dashboard (all parts)     dashboard/food_safety_dashboard.html  (double-click)
      Real-time dashboard (E)   http://localhost:3000/d/food-safety-rt

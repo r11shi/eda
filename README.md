@@ -185,6 +185,7 @@ The project runs on Ubuntu (WSL 2 on Windows).
 
 | Service | Address | Login |
 |---|---|---|
+| **Project Hub** (every part in one page: status, dashboard, SQL consoles for PostgreSQL, Citus and ClickHouse, live Grafana with a replay button, notebooks, slides, report) | http://localhost:8000 | – |
 | Data warehouse (PostgreSQL) | `localhost:5432`, database `foodsafety` | `foodsafety` / `foodsafety` |
 | Citus coordinator | `localhost:5440`, database `foodsafety_citus` | `postgres` |
 | JupyterLab | http://localhost:8888 | – |
