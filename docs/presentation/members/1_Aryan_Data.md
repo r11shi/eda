@@ -39,6 +39,15 @@
 5. **Check:** 73,630 − 29 = 73,601 clean rows → **61,737 completed inspections**.
 6. **EDA:** numbers, categories, time, places and results.
 
+## Why this method and not another
+
+| We chose | Instead of | Why |
+|---|---|---|
+| Written cleaning rules in code | fixing cells by hand in Excel | repeatable, and every change has a row count |
+| Keep bad rows as "Unknown" | deleting them | we don't lose real inspections |
+| Mark non-inspections "not completed" | deleting them | they stay in the record but never count as inspections |
+| Median and box plots | only the average | violations are skewed; the median is not pulled up by a few huge counts |
+
 ## What came out
 
 ![Inspections over time](../../images/nb_02_eda_3.png)

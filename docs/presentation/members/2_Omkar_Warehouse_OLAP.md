@@ -41,6 +41,15 @@
 5. **Initial load** (Jan 2022 – Nov 2025) then **incremental load** (only Dec 2025).
 6. **Check:** 5 queries (missing keys, duplicates, lost rows, totals) must all return 0. **Indexes** made searches ~10× faster.
 
+## Why this method and not another
+
+| We chose | Instead of | Why |
+|---|---|---|
+| Star schema | snowflake | 3 joins instead of 9, about 2× faster, simpler for dashboards |
+| Surrogate keys (1, 2, 3…) | names / licence numbers | small numbers join faster and never change |
+| Staging + one SQL procedure | inserting straight into the fact | rows are checked first; the load is all-or-nothing |
+| Incremental load | reloading everything | only the new month: under 1 second |
+
 ## OLAP in one table
 
 | Operation | Meaning | Our example |
@@ -64,6 +73,26 @@ Roll-up in SQL: `GROUP BY ROLLUP (year, quarter)` → adds "ALL" rows for the ye
 - **Roll-up 2025:** Q1 had 4,269 inspections, 21.4% failed.
 - **Pivot:** passes rose from 8,225 (2022) to 10,380 (2025); fails stayed ~3,500.
 - **Business answer:** restaurants have the most inspections, but grocery/retail has a higher fail rate (24.9% vs 22.9%).
+
+## Output screenshots
+
+Your part runs in SQL, so these are real query outputs from the warehouse.
+
+![Load audit](../../images/screens/psql_load_audit.png)
+
+> Batch 1: 72,130 staged → 60,608 facts. Batch 2: 1,471 staged → 1,129 facts, 182 new places.
+
+![Roll-up](../../images/query_shots/R1.png)
+
+> Rows with quarter = ALL are the totals made by ROLLUP.
+
+![Dice](../../images/query_shots/C1.png)
+
+> Several dimensions fixed at once (years, area, facility groups).
+
+![Pivot](../../images/query_shots/P1.png)
+
+> One row per year, one column per result.
 
 ## How it helps
 

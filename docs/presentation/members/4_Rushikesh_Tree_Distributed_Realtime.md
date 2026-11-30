@@ -72,6 +72,47 @@
 - **Grafana** refreshes every 5 s: inspections, fails, top types, risk, ZIP alerts, pipeline health.
 - **Result:** 3,647 valid events, **24 of 24** broken caught (8 bad JSON, 8 bad result, 8 bad count), ~1.8 s from send to dashboard.
 
+## Why this method and not another
+
+| We chose | Instead of | Why |
+|---|---|---|
+| Decision tree (CART) | logistic regression, random forest | required by the brief; readable yes/no rules |
+| Gini index | entropy | sklearn default, faster, almost the same splits |
+| ROC-AUC to tune | accuracy | only 23% fail: "always pass" is 79% accurate but useless |
+| Cut-off 0.217 | 0.5 | at 0.5 only 4% of fails are caught |
+| Time split (train / tune / test) | random split | never learn from the future |
+| facility_key as Citus key | location_key, date_key | 17,083 values, even shards; location and date were skewed |
+| Reference tables for dimensions | distributing them | small tables copied everywhere → joins stay local |
+| Kafka | Spark reading files | keeps events safely, Spark can restart without losing any |
+| ClickHouse | PostgreSQL for live data | column store, fast totals for dashboards |
+| Replay simulation | claiming live data | the city publishes a historical file; the brief says label it |
+
+## Notebook output screenshots
+
+![Notebook 09: final scores on 2025](../../images/notebook_shots/r2_final_scores.png)
+
+> Baseline 78.9% accurate with 0 fails caught; tree at 0.217: recall 61%, precision 29%, AUC 0.635.
+
+![Notebook 09: confusion matrices and ROC](../../images/notebook_shots/r3_confusion_roc.png)
+
+> Left: cut-off 0.5 catches 131 fails. Middle: cut-off 0.217 catches 2,071. Right: ROC curve, AUC 0.635.
+
+![Notebook 09: the tree](../../images/notebook_shots/r5_tree.png)
+
+> First question at the top: previous result = Fail. Each box shows Gini, samples and the class.
+
+![Notebook 09: Gini by hand](../../images/notebook_shots/r6_gini_by_hand.png)
+
+> Root Gini 0.3626 → 0.3560 after the first split; matches the trained tree.
+
+![Citus: shards per worker](../../images/query_shots/CITUS_shards.png)
+
+> 16 shards on each worker, about 95 MB each.
+
+![ClickHouse: rejected events](../../images/query_shots/CH_rejected.png)
+
+> 8 + 8 + 8 = all 24 broken test events caught, with the reason.
+
 ## How it helps
 
 - **Tree:** ranks places by fail risk, so inspectors visit the riskiest first.
@@ -101,6 +142,11 @@
 18. **What does Spark do?** Every 2 s it reads new events, checks them, writes good and bad ones to ClickHouse.
 19. **Why ClickHouse?** A column database that totals millions of rows very fast, good for live dashboards.
 20. **Is the stream really live?** It is a replay of real 2025 inspections, clearly marked as a simulation.
+21. **Why a decision tree and not logistic regression?** The brief asks for it, and a tree gives rules an inspector can read.
+22. **Why Gini and not entropy?** Default in scikit-learn, quicker to compute, nearly identical splits.
+23. **Why ROC-AUC and not accuracy?** Fails are only 23%; accuracy rewards always saying "pass".
+24. **Why not Power BI?** Licence and Windows-only Desktop; our HTML dashboard is free, built from the warehouse by code, and opens anywhere.
+25. **Why not Docker?** Native services in WSL use less memory on a laptop and start with one script.
 
 ## Viva script (about 1.5 minutes)
 

@@ -1,8 +1,10 @@
-"""Builds the presentation as one self-contained HTML slideshow (deliverables/Food_Safety_Slides.html) with our real diagrams and screenshots.
+"""The presentation (19 slides), following the assignment document part by part (A-J, the 10 business questions, OLAP, dashboard,
+findings, models, three warehouses), with a real screenshot for every item -> deliverables/Food_Safety_Slides.html
 
-Arrow keys / space / click = next slide, F = full screen, Home/End = first/last. Open #5 to jump to slide 5.
-Each slide can also be captured as an image (make_pptx step), which is how the PowerPoint copy is made.
+Arrow keys / space / click = next slide, F = full screen. Printing the page gives one slide per page (used for the PDF and PPTX).
     python build_docs/build_slides.py
+Screenshots come from: build_docs/make_query_shots.py (query outputs), build_docs/make_notebook_shots.py (notebook outputs),
+docs/images/screens (dashboard, Grafana, ETL console) and docs/images/diagrams (diagrams).
 """
 import base64
 import io
@@ -15,191 +17,205 @@ IMG = ROOT / "docs" / "images"
 
 
 def svg(name):
-    return (IMG / "diagrams" / f"{name}.svg").read_text(encoding="utf-8")
+    return f'<div class="svg">{(IMG / "diagrams" / f"{name}.svg").read_text(encoding="utf-8")}</div>'
 
 
-def png(rel, max_w=1600):
-    im = Image.open(IMG / rel).convert("RGB"); im.thumbnail((max_w, 2000))
-    buf = io.BytesIO(); im.save(buf, "JPEG", quality=85, optimize=True)
-    return f'<img alt="" src="data:image/jpeg;base64,{base64.b64encode(buf.getvalue()).decode()}">'
-
-
-def stats(*items):
-    return '<div class="stats">' + "".join(f'<div class="stat"><b>{a}</b><span>{b}</span></div>' for a, b in items) + "</div>"
+def img(rel, cap=""):
+    im = Image.open(IMG / rel).convert("RGB")
+    im.thumbnail((1700, 1700))
+    buf = io.BytesIO(); im.save(buf, "JPEG", quality=88, optimize=True)
+    c = f"<figcaption>{cap}</figcaption>" if cap else ""
+    return f'<figure><img alt="" src="data:image/jpeg;base64,{base64.b64encode(buf.getvalue()).decode()}">{c}</figure>'
 
 
 def ul(*items):
     return "<ul>" + "".join(f"<li>{i}</li>" for i in items) + "</ul>"
 
 
-def slide(kicker, title, body="", cls=""):
+def stats(*items):
+    return '<div class="stats">' + "".join(f'<div class="stat"><b>{a}</b><span>{b}</span></div>' for a, b in items) + "</div>"
+
+
+def slide(kicker, title, body, cls=""):
     return f'<section class="slide {cls}"><div class="kicker">{kicker}</div><h2>{title}</h2><div class="body">{body}</div></section>'
 
 
-def two(left, right, ratio="1fr 1.25fr"):
-    return f'<div class="two" style="grid-template-columns:{ratio}"><div>{left}</div><div class="fig">{right}</div></div>'
+def shots(kicker, title, points, figs, layout="col", left="27%"):
+    """Text on the left, screenshots on the right. layout: col = stacked, row = side by side, grid = 2 x 2."""
+    return slide(kicker, title, f'<div class="split" style="grid-template-columns:{left} 1fr"><div class="txt">{points}</div>'
+                                f'<div class="figs {layout}">{"".join(figs)}</div></div>')
 
 
+def band(kicker, title, points, figs):
+    """Key answer as one strip under the title, screenshots across the full width (2 side by side, or 2 stacked + 1 large)."""
+    layout = "g3" if len(figs) == 3 else "row"
+    pts = "".join(f"<span>{p}</span>" for p in points)
+    return slide(kicker, title, f'<div class="answer">{pts}</div><div class="figs {layout} fullh">{"".join(figs)}</div>')
+
+
+def full(kicker, title, figs, layout="row", note=""):
+    n = f'<p class="note">{note}</p>' if note else ""
+    return slide(kicker, title, f'<div class="figs {layout} fullh">{"".join(figs)}</div>{n}')
+
+
+def table(head, rows):
+    return ("<table><thead><tr>" + "".join(f"<th>{h}</th>" for h in head) + "</tr></thead><tbody>"
+            + "".join("<tr>" + "".join(f"<td>{c}</td>" for c in r) + "</tr>" for r in rows) + "</tbody></table>")
+
+
+Q = "query_shots/"
+N = "notebook_shots/"
 S = []
-S.append(f'''<section class="slide title"><div class="tband"><div class="kicker">Exploratory Data Analytics (PEC) · Department of Computer Engineering · 2026-27</div>
-<h1>Food Safety &amp; Restaurant<br>Inspection Analytics</h1><p class="sub">What four years of Chicago food inspections tell us</p></div>
-<div class="team"><div><b>Aryan Tandale</b><span>202502040013</span></div><div><b>Omkar Patil</b><span>202502040010</span></div>
-<div><b>Vishwaraj Savairam</b><span>202502040035</span></div><div><b>Rushikesh Maddewad</b><span>202502040037</span></div></div>
-<p class="guide">Guide: <b>Mrs. Shubhangi Kale</b></p></section>''')
 
-S.append(slide("The problem", "Which places fail food inspections, and can we predict it?",
-    two(ul("Chicago checks every restaurant, shop and school that serves food",
-           "Each check ends in <b>Pass</b>, <b>Pass with conditions</b> or <b>Fail</b>",
-           "The city publishes every result. We used <b>2022 – 2025</b>",
-           "Our job: clean the data, store it well, answer <b>10 questions</b>, and try to <b>predict</b> failures"),
-        stats(("73,630", "records we started with"), ("61,737", "real inspections"), ("17,084", "places"), ("4 years", "2022 – 2025")), "1.2fr 1fr")))
+# 1 ------------------------------------------------------------------ title
+S.append('''<section class="slide cover"><div class="kicker">Exploratory Data Analytics (PEC) · Department of Computer Engineering · 2026-27</div>
+<h1>Food Safety &amp; Restaurant<br>Inspection Analytics</h1>
+<p class="sub">Batch, distributed and real-time data warehouse with OLAP, dashboard analytics and predictive data mining</p>
+<div class="team"><div><b>Aryan Tandale</b><span>202502040013 · Part A</span></div><div><b>Omkar Patil</b><span>202502040010 · Parts B, C, F</span></div>
+<div><b>Vishwaraj Savairam</b><span>202502040035 · Parts G, H</span></div><div><b>Rushikesh Maddewad</b><span>202502040037 · Parts I, D, E, J</span></div></div>
+<p class="guide">Guide: <b>Mrs. Shubhangi Kale</b> · Source code: github.com/r11shi/eda</p></section>''')
 
-tools = [("Programming", "Python, in Jupyter notebooks"), ("Working with data", "pandas"),
-         ("Charts", "Matplotlib, Seaborn, Plotly"), ("Main database", "PostgreSQL (pgAdmin to view it)"),
-         ("Prediction & patterns", "scikit-learn, mlxtend"), ("Database on 3 machines", "Citus"),
-         ("Live data", "Kafka, Spark, ClickHouse"), ("Live dashboard", "Grafana"),
-         ("Business dashboard", "a web page (HTML)"), ("Computer setup", "Windows + Ubuntu (WSL), GitHub")]
-S.append(slide("What we used", "Tools",
-    '<div class="tools">' + "".join(f'<div><b>{a}</b><span>{b}</span></div>' for a, b in tools) + "</div>"))
+# 2 ------------------------------------------------------------------ dataset + architecture
+S.append(slide("Dataset and architecture", "Chicago Food Inspections, one integrated lifecycle",
+    '<div class="split" style="grid-template-columns:0.9fr 1.3fr"><div>' + table(["Item", "Value"], [
+        ["Source", "City of Chicago / CDPH (data portal 4ijn-s7e5)"],
+        ["Period", "1 Jan 2022 – 31 Dec 2025"], ["Rows", "73,630 raw → 61,737 inspections"],
+        ["Batch DW", "PostgreSQL star schema"], ["Distributed DW", "Citus, 1 coordinator + 2 workers"],
+        ["Real-time DW", "Kafka → Spark → ClickHouse → Grafana"],
+        ["Dashboard", "BI-style HTML report (instead of Power BI)"]]) + "</div><div>" + svg("pipeline") + "</div></div>"))
 
-S.append(slide("Our approach", "The whole project in one picture",
-    two(ul("<b>Clean</b> the data",
-           "<b>Store</b> it in a database built for questions (a data warehouse)",
-           "<b>Ask</b> the 10 questions and show the answers on a dashboard",
-           "<b>Predict</b> with 3 simple models",
-           "<b>Copy</b> the same data into 2 other kinds of storage and <b>compare</b>"),
-        svg("pipeline"), "0.85fr 1.4fr")))
+# 3 ------------------------------------------------------------------ Part A
+S.append(shots("Part A · Profiling and curation", "Every problem: count, treatment, reason",
+    table(["Problem", "Rows", "Treatment"], [["Duplicate reports", "29", "removed"], ["Risk code 'All'", "38", "→ Unknown"],
+        ["Facility type spellings", "217", "→ 7 groups"], ["Fail without violation text", "552", "count = unknown"],
+        ["Not a real inspection", "11,864", "kept, not counted"], ["Extreme counts (10+)", "2,686", "kept, flagged"]]),
+    [img(N + "a1_profiling_values.png"), img(N + "a2_counts_before_after.png")], "row", left="34%"))
 
-S.append(slide("Step 1 · Cleaning the data", "Find every problem, fix it, write it down",
-    two(ul("Some rows were visits that <b>never happened</b> (shop closed, no entry): kept, but not counted",
-           "<b>29</b> reports entered twice: removed",
-           "<b>217</b> spellings of shop type → <b>7</b> groups",
-           "Violations were one long sentence: we <b>counted</b> them",
-           "Result: <b>73,630 rows → 61,737 real inspections</b>"),
-        svg("cleaning_funnel") + png("nb_02_eda_3.png", 1300), "1fr 1.2fr")))
+# 4 ------------------------------------------------------------------ EDA
+S.append(band("Part A · EDA", "Numerical, categorical, temporal, geographic, outcome",
+    ["Violations: mean 3.77, median 3, skew 1.64", "23.1% fail; complaints fail most", "Fail rate 24.9% → 21.1%", "No stable season"],
+    [img(N + "a3_summary_statistics.png"), img(N + "a8_categories.png"), img(N + "a4_time_trends.png")]))
 
-S.append(slide("Step 2 · The database design", "A star: one main table, five lookup tables",
-    two(ul("<b>Main table:</b> one row per inspection, only numbers",
-           "<b>Lookup tables:</b> when, which place, why, result, where",
-           "Simple and fast to ask questions",
-           "A second main table: one row per place per year"),
-        svg("schema_er"), "0.7fr 1.6fr"), cls="er"))
+# 5 ------------------------------------------------------------------ Part B
+S.append(shots("Part B · Dimensional model", "Grain, star schema, fact constellation",
+    ul("<b>Grain:</b> one completed inspection, one facility, one date", "5 dimensions, surrogate keys, Unknown row 0",
+       "2nd fact: facility × year → <b>fact constellation</b>", "Star vs snowflake: 3 vs 9 joins, about <b>2× faster</b> → star chosen"),
+    [svg("schema_er")], left="30%"))
 
-S.append(slide("Step 3 · Loading the data", "Load it, then check nothing went wrong",
-    two(ul("The clean file goes into a <b>waiting table</b> first",
-           "One program moves it into the database",
-           "First load: <b>2022 – Nov 2025</b> (60,608)",
-           "Then only <b>December 2025</b> (1,129), no reload",
-           "<b>5 checks</b> after each load: all OK"),
-        svg("etl") + png("screens/psql_checks.png", 1300), "1fr 1.3fr")))
+# 6 ------------------------------------------------------------------ Part C
+S.append(band("Part C · Batch DW and ETL", "Initial load, incremental load, validation",
+    ["Initial Jan 2022 – Nov 2025: <b>60,608</b>", "Incremental Dec 2025: <b>1,129</b> (no rebuild)", "5 checks = <b>0</b>", "Indexes ≈ 10× faster"],
+    [img("screens/psql_load_audit.png"), img("screens/psql_checks.png")]))
 
-S.append(slide("Step 4 · Answering the questions", "What the data says",
-    two(svg("olap"),
-        stats(("23%", "of inspections fail"), ("25% → 21%", "failing less each year"), ("38%", "complaint checks fail most"),
-              ("79%", "pass the next visit after a fail"), ("7 in 10", "inspections are restaurants"), ("13 days", "until the follow-up visit")), "1.1fr 1fr")))
+# 7-8 ---------------------------------------------------------------- business questions
+S.append(slide("Business questions 1-4", "Volume, facility types, result rates, risk",
+    '<div class="answer"><span>Q1: 14,281 → 16,052 a year</span><span>Q2: restaurants 69.5%</span><span>Q3: fail 24.9% → 21.1%</span><span>Q4: risk barely changes the fail rate</span></div>'
+    f'<div class="figs grid fullh">{img(Q + "Q1a.png")}{img(Q + "Q2.png")}{img(Q + "Q3.png")}{img(Q + "Q4.png")}</div>'))
+S.append(slide("Business questions 5-8", "Inspection types, violations, areas, repeat inspections",
+    '<div class="answer"><span>Q5: complaints fail 37.6%</span><span>Q6: fails 6.9 vs passes 2.3 violations</span><span>Q7: ZIP 60617 highest rate</span><span>Q8: 79% pass after a fail</span></div>'
+    f'<div class="figs grid fullh">{img(Q + "Q5.png")}{img(Q + "Q6a.png")}{img(Q + "Q7b.png")}{img(Q + "Q8b.png")}</div>'))
 
-S.append(slide("Step 4 · Dashboard", "All the answers on one page",
-    f'<div class="fig wide">{png("screens/dashboard_overview.png", 1600)}</div>'))
+# 9 ------------------------------------------------------------------ OLAP
+S.append(slide("Part F · OLAP", "Roll-up, slice / dice, pivot, CUBE",
+    '<div class="answer"><span>Roll-up: month → quarter → year</span><span>Drill-down: group → type → shop</span><span>Dice: 2024-25 + south + 2 groups</span><span>Pivot: results as columns</span></div>'
+    f'<div class="figs grid fullh">{img(Q + "R1.png")}{img(Q + "C1.png")}{img(Q + "P1.png")}{img(Q + "G1.png")}</div>'))
 
-S.append(slide("Step 5 · Prediction 1", "How many problems will an inspection find?",
-    two(ul("Learn from <b>2022 – 2024</b>, test on <b>2025</b>",
-           "Most useful clue: the place's <b>last inspection</b>",
-           "Our guess is off by <b>2.45</b> problems on average",
-           "A plain average guess is off by <b>2.71</b>",
-           "Hard to predict: the real causes (cleanliness, staff) are not in the data"),
-        svg("regression") + png("nb_07_regression_1.png", 1100), "1fr 1.2fr")))
+# 10 ----------------------------------------------------------------- dashboard
+S.append(full("Part F · Dashboard", "BI-style dashboard from the warehouse", [img("screens/dashboard_overview.png"), img("screens/dashboard_geo.png")],
+    note="Executive KPIs, facility & risk, locations, inspections, data mining. Built from PostgreSQL with Python + Plotly: free, no licence, opens in any browser."))
 
-S.append(slide("Step 5 · Patterns", "What usually happens together?",
-    two(ul("We looked for things that often appear <b>together</b>",
-           "<b>10 or more problems → Fail</b>, 69% of the time",
-           "That is <b>3 times</b> more often than normal",
-           "<b>Low-risk places</b> are mostly <b>grocery stores</b>"),
-        svg("assoc_rule") + png("nb_08_association_mining_1.png", 1100), "1fr 1.2fr")))
+# 11 ----------------------------------------------------------------- findings
+S.append(slide("Ten findings", "Evidence → recommendation", table(["#", "Finding", "Recommendation"], [
+    ["1", "Volume +12%, no stable season", "plan 1,300 – 1,650 a month"], ["2", "Restaurants get 7 of 10 inspections", "focus training there"],
+    ["3", "Fail rate 24.9% → 21.1%", "keep the approach"], ["4", "Risk barely changes fail rate", "don't rely on risk alone"],
+    ["5", "Complaints fail 37.6%", "triage complaints first"], ["6", "Fails cite 3× violations", "guidance on top 5 rules"],
+    ["7", "High-rate ZIPs ≠ high-count ZIPs", "rate for outreach, count for capacity"], ["8", "79% pass after a fail", "keep 13-day follow-up"],
+    ["9", "10+ violations ⇒ 69% fail", "early re-inspection trigger"], ["10", "Only weakly predictable", "models rank, not decide"]]), cls="small"))
 
-S.append(slide("Step 5 · Prediction 2", "Will this inspection fail?",
-    two(ul("A <b>decision tree</b>: a list of yes / no questions",
-           "Strongest clue: <b>did the last inspection fail?</b>",
-           "It catches <b>6 in 10</b> failing places",
-           "Useful to decide <b>which places to inspect first</b>"),
-        svg("decision_tree") + png("nb_09_decision_tree_3.png", 1100), "1fr 1.2fr")))
+# 12 ----------------------------------------------------------------- regression
+S.append(band("Part G · Regression", "Predict ViolationCount (train 2022-24, test 2025)",
+    ["Simple: 2.737 + 0.209 × previous", "Multiple: MAE <b>2.45</b> vs 2.71, R² <b>0.12</b>", "No leakage, chronological split"],
+    [img(N + "v3_regression_scores.png"), img(N + "v9_diagnostics.png"), img(N + "v2_simple_regression.png")]))
 
-S.append(slide("Step 6 · Database on 3 machines", "Same data, split across computers",
-    two(ul("One <b>main computer</b> takes the question",
-           "Two <b>helper computers</b> each hold half of the data",
-           "All 25 test questions gave the <b>same answers</b>",
-           "Slower with small data, faster with big data"),
-        svg("citus") + png("citus_vs_centralized.png", 1200), "1fr 1.2fr")))
+# 13 ----------------------------------------------------------------- association
+S.append(band("Part H · Association rules (Q9)", "Apriori and FP-Growth, support / confidence / lift",
+    ["7-item baskets, min support 2%", "Both: same <b>1,198</b> itemsets", "<b>10+ violations ⇒ Fail</b> 69%, lift 3.0"],
+    [img(N + "v4_apriori.png"), img(N + "v5_fpgrowth_compare.png"), img(N + "v13_final_rules.png")]))
 
-S.append(slide("Step 7 · Live dashboard", "Inspections shown as they arrive",
-    two(ul("We <b>replay</b> late 2025 as if it were happening now",
-           "Each inspection is sent as a message",
-           "It is checked, stored and shown in about <b>2 seconds</b>",
-           "All <b>24</b> broken test messages were caught"),
-        svg("streaming") + png("screens/grafana_realtime.png", 1300), "1fr 1.3fr")))
+# 14 ----------------------------------------------------------------- decision tree
+S.append(band("Part I · Decision tree (Q10)", "Will an inspection fail? CART with Gini",
+    ["Depth 8, ≥ 200 per leaf (420 settings tried)", "AUC <b>0.635</b>, recall 61% at cut-off 0.217", "Top clue: previous inspection failed"],
+    [img(N + "r2_final_scores.png"), img(N + "r3_confusion_roc.png"), img(N + "r5_tree.png")]))
 
-S.append(slide("Comparison", "Which way of storing data is best?",
-    '<table><thead><tr><th></th><th>Normal database</th><th>On 3 machines</th><th>Live</th></tr></thead><tbody>'
-    '<tr><td>Shows new data</td><td>after each load</td><td>after each load</td><td>in about 2 seconds</td></tr>'
-    '<tr><td>Best for</td><td>history and reports</td><td>very large data</td><td>watching things live</td></tr>'
-    '<tr><td>Effort</td><td>low</td><td>medium</td><td>high</td></tr></tbody></table>'
-    '<p class="rec"><b>Our choice:</b> the normal database is enough for Chicago. Add the live one only if the city wants live monitoring.</p>'))
+# 15 ----------------------------------------------------------------- Citus
+S.append(band("Part D · Distributed DW", "Citus: 32 shards by facility_key",
+    ["Key: facility_key (even spread; location and date skewed)", "25 / 25 answers identical", "Slower on small data, faster at 2M rows"],
+    [img(Q + "CITUS_nodes.png"), img(Q + "CITUS_shards.png"), img("citus_vs_centralized.png")]))
 
-S.append(slide("Running the project", "Four buttons",
-    ul("<b>Start_Project.cmd</b>: starts everything (keep the window open)",
-       "<b>Project_Menu.cmd</b>: run or show one step at a time",
-       "<b>Run_All_Parts.cmd</b>: runs every step in order",
-       "<b>Replay_Stream.cmd</b>: starts the live dashboard demo")))
+# 16 ----------------------------------------------------------------- real time
+S.append(band("Part E · Real-time DW (replay simulation)", "Kafka → Spark → ClickHouse → Grafana",
+    ["3,647 events replayed from Oct – Dec 2025", "24 / 24 broken events rejected", "≈ 1.8 s to the dashboard"],
+    [img(Q + "CH_count.png"), img(Q + "CH_rejected.png"), img("screens/grafana_realtime.png")]))
 
-S.append('<section class="slide title end"><div class="tband"><div class="kicker">Food Safety &amp; Restaurant Inspection Analytics</div><h1>Thank you</h1>'
-         '<p class="sub">Questions?</p></div></section>')
+# 17 ----------------------------------------------------------------- comparison
+S.append(slide("Part J · Architecture comparison", "Hybrid recommendation", table(["", "Batch", "Distributed", "Real-time"], [
+    ["Latency", "after each load", "after each load", "≈ 1.8 s"], ["Best for", "history, reports", "very large data", "live monitoring"],
+    ["Performance", "ms on 61,737 rows", "faster from ~500K rows", "15 – 17 ms KPIs"], ["Effort", "low", "medium", "high (4 services)"]])
+    + '<p class="rec"><b>Recommendation:</b> batch warehouse as the main system; real-time layer for live monitoring; Citus only when data outgrows one server. '
+      'Triage complaints, re-inspect early after 10+ violations, use models to rank.</p>'))
+
+# 18 ----------------------------------------------------------------- demo
+S.append(slide("Live demonstration", "Project Hub · http://localhost:8000", ul(
+    "Start_Project.cmd starts PostgreSQL, Citus, Kafka, Spark, ClickHouse, Grafana, JupyterLab and opens the hub",
+    "Dashboard → PostgreSQL / Citus queries → notebooks",
+    "Replay the stream → Grafana and ClickHouse update live")))
+
+# 19 ----------------------------------------------------------------- end
+S.append('<section class="slide cover end"><h1>Thank you</h1><p class="sub">Questions?</p></section>')
 
 CSS = """
-:root{--bg:#f4efe6;--card:#fffdf8;--ink:#1f2430;--mute:#5b6070;--line:#e2dbcd;--acc:#2747a8;--acc2:#1f8a5b;--warm:#c2542d;
+:root{--bg:#f4efe6;--card:#fffdf8;--ink:#1f2430;--mute:#5b6070;--line:#e2dbcd;--acc:#2747a8;
  --d-ink:#1f2430;--d-mute:#5b6070;--d-box:#fffdf8;--d-line:#cfc6b4;--d-acc:#2747a8;--d-acc2:#1f8a5b;--d-warm:#c2542d;--d-tint:#e6ebf8;--d-tint2:#e3f1e9;--d-tint3:#f8e6de;
- --serif:Georgia,"Times New Roman",serif;--sans:"Segoe UI",Inter,system-ui,sans-serif;--mono:Consolas,"Cascadia Mono",monospace}
-*{box-sizing:border-box}html,body{margin:0;height:100%;background:#2a2c31}
-body{font-family:var(--sans);color:var(--ink)}
+ --serif:Georgia,"Times New Roman",serif;--sans:"Segoe UI",Inter,system-ui,sans-serif;--mono:Consolas,monospace}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#2a2c31}body{font-family:var(--sans);color:var(--ink)}
 .deck{position:relative;width:100vw;height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden}
-.slide{position:absolute;width:1280px;height:720px;background:var(--bg);padding:48px 64px 40px;display:none;flex-direction:column;transform-origin:center;box-shadow:0 10px 40px rgba(0,0,0,.35)}
+.slide{position:absolute;width:1280px;height:720px;background:var(--bg);padding:34px 46px 28px;display:none;flex-direction:column;transform-origin:center;box-shadow:0 10px 40px rgba(0,0,0,.35)}
 .slide.on{display:flex}
-.kicker{font:600 13px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--acc)}
-h1,h2{font-family:var(--serif);font-weight:400;letter-spacing:-.01em;margin:12px 0 22px;text-wrap:balance}
-h2{font-size:38px;line-height:1.12}
-h1{font-size:62px;line-height:1.05}
-.body{flex:1;min-height:0}
-.two{display:grid;gap:36px;height:100%}
-.two>div{min-width:0}
-ul{margin:0;padding-left:24px;font-size:23px;line-height:1.45}li{margin:0 0 16px}li::marker{color:var(--acc)}
-b{font-weight:600}
-.fig{display:flex;flex-direction:column;gap:14px;align-items:stretch;justify-content:flex-start;min-height:0}
-.fig svg{width:100%;height:auto;max-height:300px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px}
-.fig img{width:100%;height:auto;max-height:280px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:10px}
-.fig.wide img{max-height:540px}
-.er .fig svg{max-height:560px}.er ul{font-size:17px}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
-.stat b{display:block;font:400 34px/1.1 var(--serif);color:var(--acc)}.stat span{color:var(--mute);font-size:14px}
-.tools{display:grid;grid-template-columns:1fr 1fr;gap:12px 28px}
-.tools div{border-left:3px solid var(--acc);padding:6px 0 6px 14px;background:var(--card);border-radius:0 8px 8px 0}
-.tools b{display:block;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}.tools span{font-size:18px}
-table{border-collapse:collapse;width:100%;font-size:18px;background:var(--card);border-radius:12px;overflow:hidden}
-th,td{text-align:left;padding:12px 16px;border-bottom:1px solid var(--line)}th{background:var(--acc);color:#fff;font-weight:600}
-td:first-child{font-weight:600;color:var(--mute)}
-.rec{font-size:19px;margin-top:22px;padding:14px 18px;background:#e6ebf8;border-radius:10px}
-.code{font:14.5px/1.55 var(--mono);background:#1f2430;color:#e8e6df;border-radius:12px;padding:18px 20px;white-space:pre}
-.title{justify-content:space-between;background:var(--acc);color:#fff}
-.title .kicker{color:#c9d5ff}.title h1{color:#fff;margin-top:22px}.title .sub{font-size:22px;color:#dfe6ff;margin:0}
-.team{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.team div{background:rgba(255,255,255,.1);border-radius:10px;padding:14px 16px}.team b{display:block;font-size:18px}.team span{color:#c9d5ff;font-size:14px}
-.guide{margin:0;font-size:17px;color:#dfe6ff}
-.end{justify-content:center}
-.nav{position:fixed;bottom:14px;right:18px;color:#bbb;font:13px var(--sans)}
-@media print{html,body{background:none}.deck{display:block;width:auto;height:auto}.slide{display:flex!important;position:relative;transform:none!important;box-shadow:none;page-break-after:always}.nav{display:none}@page{size:1280px 720px;margin:0}}
+.kicker{font:600 12px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--acc)}
+h1,h2{font-family:var(--serif);font-weight:400;margin:8px 0 16px;text-wrap:balance}h2{font-size:32px;line-height:1.12}h1{font-size:60px;line-height:1.05}
+.body{flex:1;min-height:0;display:flex;flex-direction:column}
+.split{display:grid;gap:22px;height:100%;min-height:0}.split>div{min-width:0;min-height:0}
+.txt ul{font-size:18px;line-height:1.42}ul{margin:0;padding-left:22px;font-size:20px;line-height:1.45}li{margin:0 0 10px}li::marker{color:var(--acc)}
+code{font:15px var(--mono);background:#e9e3d6;padding:1px 5px;border-radius:4px}
+.figs{display:flex;gap:10px;height:100%;min-height:0}.figs.col{flex-direction:column}.figs.row{flex-direction:row}
+.figs.grid{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:minmax(0,1fr)}
+.figs.g3{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1fr) minmax(0,1fr)}.figs.g3>:nth-child(3){grid-column:2;grid-row:1/3}
+.answer{display:flex;flex-wrap:wrap;gap:8px 10px;margin:-4px 0 12px}.answer span{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:6px;padding:6px 12px;font-size:16.5px}
+.figs>figure,.figs>.svg{flex:1 1 0;min-height:0;min-width:0;margin:0;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px;overflow:hidden}
+.figs figure img{flex:1;min-height:0;width:100%;height:100%;object-fit:contain}
+.figs .svg svg{width:100%;height:100%}
+.split>div>.svg{height:100%;background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px}.split>div>.svg svg{width:100%;height:100%}
+.split>div>figure{margin:0;height:100%;background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px}.split>div>figure img{width:100%;height:100%;object-fit:contain}
+figcaption{font-size:12px;color:var(--mute)}
+.fullh{flex:1}.note{margin:8px 0 0;font-size:15px;color:var(--mute)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}.stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.stat b{display:block;font:400 32px/1.1 var(--serif);color:var(--acc)}.stat span{color:var(--mute);font-size:14px}
+table{border-collapse:collapse;width:100%;font-size:16px;background:var(--card)}th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--acc);color:#fff;font-weight:600}td:first-child{font-weight:600}
+.small table{font-size:14.5px}.small th,.small td{padding:6px 10px}
+.cover{justify-content:space-between;background:var(--acc);color:#fff;padding:48px 60px}.cover .kicker{color:#c9d5ff}.cover h1{color:#fff;margin-top:20px}
+.cover .sub{font-size:21px;color:#dfe6ff;margin:0;max-width:900px}.team{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.team div{background:rgba(255,255,255,.1);border-radius:10px;padding:12px 14px}.team b{display:block;font-size:17px}.team span{color:#c9d5ff;font-size:13px}
+.guide{margin:0;font-size:16px;color:#dfe6ff}.end{justify-content:center;align-items:center;text-align:center}
+.rec{font-size:17px;margin-top:16px;padding:12px 16px;background:#e6ebf8;border-radius:10px}
+.nav{position:fixed;bottom:12px;right:16px;color:#bbb;font:13px var(--sans)}
+.pno{position:absolute;right:22px;bottom:12px;font-size:11px;color:var(--mute)}
+@media print{html,body{background:none}.deck{display:block;width:auto;height:auto}.slide{display:flex!important;position:relative;transform:none!important;box-shadow:none;break-after:page}.nav{display:none}@page{size:1280px 720px;margin:0}}
 """
 JS = """
 const slides=[...document.querySelectorAll('.slide')];let i=0;
-const cap=location.search.includes('capture');if(cap)document.querySelector('.nav').style.display='none';
-function fit(){const s=cap?1:Math.min(innerWidth/1280,innerHeight/720)*0.96;slides.forEach(x=>x.style.transform=`scale(${s})`)}
+slides.forEach((s,k)=>{if(k)s.insertAdjacentHTML('beforeend',`<div class="pno">${k+1}</div>`)});
+function fit(){const s=Math.min(innerWidth/1280,innerHeight/720)*0.96;slides.forEach(x=>x.style.transform=`scale(${s})`)}
 function show(n){i=Math.max(0,Math.min(slides.length-1,n));slides.forEach((x,k)=>x.classList.toggle('on',k===i));document.querySelector('.nav').textContent=`${i+1} / ${slides.length}   ←  →   F = full screen`;history.replaceState(null,'','#'+(i+1))}
 addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key))show(i+1);else if(['ArrowLeft','PageUp'].includes(e.key))show(i-1);else if(e.key==='Home')show(0);else if(e.key==='End')show(slides.length-1);else if(e.key==='f'||e.key==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}});
 document.querySelector('.deck').addEventListener('click',e=>show(e.clientX<innerWidth/3?i-1:i+1));

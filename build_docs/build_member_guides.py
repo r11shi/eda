@@ -11,7 +11,7 @@ SRC = ROOT / "docs" / "presentation" / "members"
 PRINT = """
 main{max-width:760px;padding-block:36px 48px}
 h1{font-size:24px}h2{margin:30px 0 10px;padding-top:12px}
-figure{margin:12px 0 16px}.fig svg{min-width:0;max-height:430px}.fig img{max-height:330px;object-fit:contain}
+figure{margin:12px 0 16px}.fig svg{min-width:0;max-height:430px}.fig img{max-height:620px;object-fit:contain}
 blockquote p{margin:0 0 6px}
 @media print{@page{size:A4;margin:14mm 14mm}
  body{font-size:12.5px}main{padding:0;max-width:none}

@@ -235,41 +235,46 @@ pages.append(("dw", "Warehouses", "The three warehouses", "The same data stored 
 
 # ------------------------------------------------------------------ the page
 nav = "".join(f'<a href="#{pid}" data-p="{pid}">{label}</a>' for pid, label, *_ in pages)
-secs = "".join(f'<section id="{pid}"><header><h1>{title}</h1><p>{intro}</p></header>{html}</section>' for pid, _, title, intro, html in pages)
+secs = "".join(f'<section id="p-{pid}"><header><h1>{title}</h1><p>{intro}</p></header>{html}</section>' for pid, _, title, intro, html in pages)
 page = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Food Safety Dashboard</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <script>{get_plotlyjs()}</script>
 <style>
-:root{{--bg:#fafafa;--card:#fff;--ink:#111;--mute:#6b7280;--line:#ececec;--accent:#4a6cf7;--soft:#f3f4f6}}
+/* Report layout in the style of a BI tool (Power BI): title bar, page tabs across the top, KPI cards, white visual tiles on a grey canvas */
+:root{{--bg:#eef0f3;--card:#fff;--ink:#1b1f24;--mute:#66707c;--line:#e1e4e8;--accent:#1f6fb2;--bar:#1e2a38;--tab:#2b3a4c}}
 *{{box-sizing:border-box}}
-body{{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}}
-aside{{position:fixed;inset:0 auto 0 0;width:220px;padding:28px 16px;border-right:1px solid var(--line);background:var(--card)}}
-.brand{{font-weight:600;font-size:15px;margin:0 10px 2px}} .meta{{color:var(--mute);font-size:12px;margin:0 10px 24px}}
-aside a{{display:block;padding:8px 10px;margin:2px 0;border-radius:8px;color:var(--mute);text-decoration:none;font-size:14px;font-weight:500}}
-aside a:hover,aside a.on{{background:var(--soft);color:var(--ink)}}
-main{{margin-left:220px;padding:36px 40px 60px;max-width:1260px}}
+body{{margin:0;font-family:"Segoe UI",Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}}
+.top{{position:sticky;top:0;z-index:5;background:var(--bar);color:#fff}}
+.title{{display:flex;align-items:baseline;gap:14px;padding:12px 24px 8px}}
+.title b{{font-size:18px;font-weight:600}} .title span{{font-size:12.5px;color:#aab6c4}} .title i{{margin-left:auto;font-style:normal;font-size:12px;color:#aab6c4}}
+nav{{display:flex;gap:2px;padding:0 18px;overflow-x:auto}}
+nav a{{padding:9px 16px;color:#c9d3de;text-decoration:none;font-size:13.5px;font-weight:500;border-radius:6px 6px 0 0;white-space:nowrap}}
+nav a:hover{{background:var(--tab);color:#fff}} nav a.on{{background:var(--bg);color:var(--ink)}}
+main{{padding:18px 24px 48px;max-width:1440px;margin:0 auto}}
 section{{display:none}} section.on{{display:block}}
-section header h1{{font-size:24px;font-weight:600;letter-spacing:-.02em;margin:0}} section header p{{color:var(--mute);margin:6px 0 24px;font-size:14px}}
-h2{{font-size:16px;font-weight:600;margin:36px 0 12px}}
-.kpis{{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:16px}}
-.kpi{{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}}
-.kpi span,.kpi small{{display:block;color:var(--mute);font-size:12px}} .kpi b{{display:block;font-size:26px;font-weight:600;letter-spacing:-.02em;margin:6px 0 2px}}
-.grid{{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:16px}} .grid.three{{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.card{{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 16px 12px;margin:0;min-width:0}} .card.wide{{grid-column:1/-1}}
-.card h3{{font-size:14px;font-weight:600;margin:0 0 8px}} .card p{{font-size:13px;color:#374151;line-height:1.6;margin:0 0 8px}}
-.card img{{display:block;width:100%;height:auto;border-radius:6px}} figcaption{{color:var(--mute);font-size:12px;margin-top:6px}}
+section header{{display:flex;align-items:baseline;gap:14px;margin:0 0 14px}}
+section header h1{{font-size:20px;font-weight:600;margin:0}} section header p{{color:var(--mute);margin:0;font-size:13.5px}}
+h2{{font-size:15px;font-weight:600;margin:26px 0 10px}}
+.kpis{{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:14px}}
+.kpi{{background:var(--card);border-radius:6px;padding:14px 16px;border-top:4px solid var(--accent);box-shadow:0 1px 2px rgba(0,0,0,.08)}}
+.kpi:nth-child(2){{border-top-color:#2e9e5b}} .kpi:nth-child(3){{border-top-color:#d0453b}} .kpi:nth-child(4){{border-top-color:#e39b2d}} .kpi:nth-child(5){{border-top-color:#7a5ab8}} .kpi:nth-child(6){{border-top-color:#8b1a1a}}
+.kpi span{{display:block;color:var(--mute);font-size:12px;text-transform:uppercase;letter-spacing:.04em}} .kpi small{{display:block;color:var(--mute);font-size:12px}}
+.kpi b{{display:block;font-size:30px;font-weight:600;margin:4px 0 2px}}
+.grid{{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:12px}} .grid.three{{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.card{{background:var(--card);border-radius:6px;padding:12px 14px 10px;margin:0;min-width:0;box-shadow:0 1px 2px rgba(0,0,0,.08)}} .card.wide{{grid-column:1/-1}}
+.card h3{{font-size:13.5px;font-weight:600;margin:0 0 6px;padding-bottom:6px;border-bottom:1px solid var(--line)}} .card p{{font-size:13px;color:#374151;line-height:1.6;margin:0 0 8px}}
+.card img{{display:block;width:100%;height:auto;border-radius:4px}} figcaption{{color:var(--mute);font-size:12px;margin-top:6px}}
 .mono{{font-family:ui-monospace,Consolas,monospace;font-size:12px!important;color:var(--mute)!important}} a{{color:var(--accent)}}
-.tw{{overflow-x:auto}} table{{border-collapse:collapse;width:100%;font-size:13px}} th,td{{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}} th{{color:var(--mute);font-weight:500}}
-@media (max-width:900px){{aside{{position:static;width:auto;border-right:0;border-bottom:1px solid var(--line);padding:16px}} aside nav{{display:flex;flex-wrap:wrap;gap:4px}}
- main{{margin-left:0;padding:20px 16px 40px}} .grid,.grid.three{{grid-template-columns:1fr}}}}
+.tw{{overflow-x:auto}} table{{border-collapse:collapse;width:100%;font-size:13px}} th,td{{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}} th{{color:var(--mute);font-weight:600;background:#f6f7f9}}
+@media (max-width:900px){{main{{padding:14px 16px 40px}} .grid,.grid.three{{grid-template-columns:1fr}} .title i{{display:none}}}}
 </style></head><body>
-<aside><div class="brand">Food Safety Analytics</div><div class="meta">Chicago inspections &middot; 2022&ndash;2025</div><nav>{nav}</nav></aside>
+<div class="top"><div class="title"><b>Food Safety Analytics</b><span>Chicago food inspections &middot; Jan 2022 &ndash; Dec 2025 &middot; source: PostgreSQL warehouse (dw)</span><i>Exploratory Data Analytics (PEC)</i></div><nav>{nav}</nav></div>
 <main>{secs}</main>
 <script>
-function show(p){{if(!document.getElementById(p))p='overview';document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===p));
- document.querySelectorAll('aside a').forEach(a=>a.classList.toggle('on',a.dataset.p===p));
- setTimeout(()=>document.querySelectorAll('#'+p+' .js-plotly-plot').forEach(x=>Plotly.Plots.resize(x)),30);window.scrollTo(0,0);}}
+function show(p){{if(!document.getElementById('p-'+p))p='overview';document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id==='p-'+p));
+ document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.p===p));
+ setTimeout(()=>document.querySelectorAll('#p-'+p+' .js-plotly-plot').forEach(x=>Plotly.Plots.resize(x)),30);window.scrollTo(0,0);}}
 window.addEventListener('hashchange',()=>show(location.hash.slice(1)));show(location.hash.slice(1));
 </script></body></html>"""
 out = ROOT / "dashboard" / "food_safety_dashboard.html"

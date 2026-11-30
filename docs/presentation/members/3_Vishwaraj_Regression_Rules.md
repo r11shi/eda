@@ -75,6 +75,33 @@
 
 Other rules: 6-9 violations ⇒ Fail (43%) · schools ⇒ routine inspections (73%) · low risk ⇒ grocery store (62%, lift 6.5).
 
+## Why this method and not another
+
+| We chose | Instead of | Why |
+|---|---|---|
+| Linear regression | a complex model | asked in the brief; each coefficient is easy to explain |
+| Split by time | random split | the model must never learn from the future |
+| MAE and R² | accuracy | the target is a number, not yes/no |
+| Apriori + FP-Growth | only one | Apriori is the classic; FP-Growth checks it, faster on big data |
+
+## Notebook output screenshots
+
+![Notebook 07: the scores](../../images/notebook_shots/v3_regression_scores.png)
+
+> One row per model: the multiple model has the lowest MAE (2.45) and highest R² (0.12).
+
+![Notebook 07: simple regression](../../images/notebook_shots/v2_simple_regression.png)
+
+> violations = 2.737 + 0.209 × previous violations, and the fitted line.
+
+![Notebook 08: Apriori](../../images/notebook_shots/v4_apriori.png)
+
+> 1,198 frequent item sets by size, 3,951 rules.
+
+![Notebook 08: FP-Growth vs Apriori](../../images/notebook_shots/v5_fpgrowth_compare.png)
+
+> "identical to Apriori: True", and the time of both methods.
+
 ## How it helps
 
 - Regression gives an expected number of violations, so inspectors can **rank** places to visit.
