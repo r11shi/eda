@@ -128,6 +128,50 @@ figcaption p{margin:0 0 2px}figcaption strong{color:var(--ink);font-weight:600}
 </tr>
 </tbody>
 </table></div>
+<h2 id="how-it-helps">How it helps</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+  <th>Part</th>
+  <th>How it helps the city's food-safety team</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Clean data (A)</td>
+  <td>Fail rates count only real inspections, so every number can be trusted and traced to a written rule.</td>
+</tr>
+<tr>
+  <td>Warehouse and OLAP (B, C, F)</td>
+  <td>Any question, from the city total down to one restaurant, is one short query; a new month loads in under a second.</td>
+</tr>
+<tr>
+  <td>Dashboard (F)</td>
+  <td>Managers see the results as charts without writing SQL.</td>
+</tr>
+<tr>
+  <td>Regression (G)</td>
+  <td>An expected number of violations before the visit helps rank which places to inspect first.</td>
+</tr>
+<tr>
+  <td>Association rules (H)</td>
+  <td>Simple triggers such as <em>10+ violations ⇒ Fail (69%)</em> support early re-inspections.</td>
+</tr>
+<tr>
+  <td>Decision tree (I)</td>
+  <td>Readable yes/no rules flag likely fails; the previous result is the strongest warning sign.</td>
+</tr>
+<tr>
+  <td>Distributed warehouse (D)</td>
+  <td>Shows how the same warehouse scales out when the data outgrows one server.</td>
+</tr>
+<tr>
+  <td>Real-time warehouse (E)</td>
+  <td>Live monitoring and area alerts within about 2 seconds of an inspection being recorded.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Main advice: inspect complaint cases first, re-inspect early after 10+ violations, keep the short follow-up cycle after a fail, and use the models to order the work, not to decide results.</p>
 <h2 id="technology">Technology</h2>
 <div class="tw"><table>
 <thead>
@@ -411,6 +455,10 @@ deliverables/            report (PDF, DOCX), presentation (PPTX, PDF, HTML) and 
 <tr>
   <td><code>deliverables/Food_Safety_Presentation.pptx</code></td>
   <td>presentation slides</td>
+</tr>
+<tr>
+  <td><code>deliverables/Team_Guides/</code></td>
+  <td>one short guide per team member: method, flowchart, outputs, questions and viva script</td>
 </tr>
 <tr>
   <td><code>docs/data_dictionary.md</code></td>

@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>2 Omkar Warehouse OLAP</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"><style>
+/* Layout: one narrow reading column; figures may run a little wider. */
+:root{--bg:#fdfdfc;--ink:#21201c;--mute:#63635e;--line:#e9e8e4;--code:#f6f6f4;--card:#ffffff;
+ --d-ink:#21201c;--d-mute:#63635e;--d-box:#ffffff;--d-line:#c9c8c2;--d-acc:#2f5bd3;--d-acc2:#1f8a5b;--d-warm:#c2542d;--d-tint:#eaf0fd;--d-tint2:#e6f4ec;--d-tint3:#fbeae4;
+ --sans:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"JetBrains Mono",ui-monospace,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111110;--ink:#eeeeec;--mute:#a1a09a;--line:#2a2a28;--code:#191918;--card:#191918;
+ --d-ink:#eeeeec;--d-mute:#a1a09a;--d-box:#1c1c1b;--d-line:#3a3a37;--d-acc:#7d9bf0;--d-acc2:#5cc28f;--d-warm:#ec8a63;--d-tint:#1c2540;--d-tint2:#16291f;--d-tint3:#33201a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#111110;--ink:#eeeeec;--mute:#a1a09a;--line:#2a2a28;--code:#191918;--card:#191918;
+ --d-ink:#eeeeec;--d-mute:#a1a09a;--d-box:#1c1c1b;--d-line:#3a3a37;--d-acc:#7d9bf0;--d-acc2:#5cc28f;--d-warm:#ec8a63;--d-tint:#1c2540;--d-tint2:#16291f;--d-tint3:#33201a;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 var(--sans);-webkit-font-smoothing:antialiased}
+main{max-width:720px;margin:0 auto;padding-block:64px 120px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main>*{min-width:0}
+h1,h2,h3{text-wrap:balance;letter-spacing:-.01em}
+h1{font-size:22px;font-weight:600;margin:0 0 6px}h1+p{color:var(--mute);margin-top:4px}
+h2{font-size:17px;font-weight:600;margin:64px 0 12px;padding-top:20px;border-top:1px solid var(--line);scroll-margin-top:24px}
+h3{font-size:14.5px;font-weight:600;margin:28px 0 8px}
+p{margin:0 0 16px}strong{font-weight:600}
+a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}a:hover{text-decoration-color:var(--mute)}
+a:focus-visible{outline:2px solid var(--d-acc);outline-offset:2px;border-radius:3px}
+ul,ol{padding-left:20px;margin:0 0 16px}li{margin:4px 0}
+hr{border:0;margin:0}
+blockquote{margin:0 0 16px;padding-left:14px;border-left:2px solid var(--line);color:var(--mute)}
+code{font:13px/1.6 var(--mono);background:var(--code);border:1px solid var(--line);border-radius:5px;padding:1px 5px}
+.cw{overflow-x:auto;margin:0 0 20px;border:1px solid var(--line);border-radius:10px;background:var(--code)}
+pre{margin:0;padding:14px 16px}pre code{background:none;border:0;padding:0;font-size:12.5px;line-height:1.65;white-space:pre}
+.tw{overflow-x:auto;margin:0 0 20px;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}th{font-weight:500;color:var(--mute);background:var(--code)}
+figure{margin:24px 0 28px}
+.fig{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:12px;overflow-x:auto}
+.fig svg{display:block;width:100%;height:auto;min-width:520px}
+.fig img{display:block;width:100%;height:auto;border-radius:6px;background:#fff}
+figcaption{font-size:13.5px;line-height:1.6;color:var(--mute);margin-top:10px}
+figcaption .ft{display:block;color:var(--ink);font-weight:600;margin-bottom:2px}
+figcaption p{margin:0 0 2px}figcaption strong{color:var(--ink);font-weight:600}
+.top{color:var(--mute);font-size:13px;margin-bottom:40px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+main{max-width:760px;padding-block:36px 48px}
+h1{font-size:24px}h2{margin:30px 0 10px;padding-top:12px}
+figure{margin:12px 0 16px}.fig svg{min-width:0;max-height:430px}.fig img{max-height:330px;object-fit:contain}
+blockquote p{margin:0 0 6px}
+@media print{@page{size:A4;margin:14mm 14mm}
+ body{font-size:12.5px}main{padding:0;max-width:none}
+ h2{break-after:avoid}figure,table,.tw,blockquote,li{break-inside:avoid}
+ .fig{border:0;padding:0}}
+</style></head><body><main><div class="top">Food Safety &amp; Restaurant Inspection Analytics · Exploratory Data Analytics (PEC) · Guide: Mrs. Shubhangi Kale</div><h1 id="omkar-the-warehouse-loading-and-olap">Omkar: the warehouse, loading and OLAP</h1>
+<p><strong>Omkar Patil (202502040010)</strong> · Parts B, C, F · You explain where the data is stored and how we ask it questions.</p>
+<h2 id="the-whole-project-in-5-lines">The whole project in 5 lines</h2>
+<ol>
+<li><strong>Aryan:</strong> we cleaned the Chicago inspection data and explored it with charts.</li>
+<li><strong>Omkar:</strong> we stored it in a data warehouse (star schema) and asked questions with OLAP.</li>
+<li><strong>Vishwaraj:</strong> regression predicts violations; association rules find things that happen together.</li>
+<li><strong>Rushikesh:</strong> decision tree predicts fails; Citus spreads the data over 3 servers; Kafka → Spark → ClickHouse → Grafana shows it live.</li>
+<li><strong>Result:</strong> 23% of inspections fail, falling from 25% to 21%; complaint inspections fail most.</li>
+</ol>
+<h2 id="your-part-in-short">Your part in short</h2>
+<ul>
+<li><strong>Warehouse:</strong> PostgreSQL with a <strong>star schema</strong>: 1 fact table + 5 dimension tables.</li>
+<li><strong>Grain:</strong> one fact row = <strong>one completed inspection of one place on one date</strong>.</li>
+<li><strong>Loading (ETL):</strong> initial load <strong>60,608</strong> rows + incremental load <strong>1,129</strong> rows. <strong>5 checks, all 0.</strong></li>
+<li><strong>OLAP:</strong> roll-up, drill-down, slice, dice, pivot. Same answers shown in a 6-page dashboard.</li>
+</ul>
+<h2 id="words-to-know">Words to know</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+  <th>Word</th>
+  <th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Data warehouse</td>
+  <td>A database built to answer questions over lots of data</td>
+</tr>
+<tr>
+  <td>Fact table</td>
+  <td>The events with numbers. Ours: one row per inspection</td>
+</tr>
+<tr>
+  <td>Dimension table</td>
+  <td>Describes the fact: when, which place, what type, what result, where</td>
+</tr>
+<tr>
+  <td>Grain</td>
+  <td>What one fact row means</td>
+</tr>
+<tr>
+  <td>Surrogate key</td>
+  <td>A simple number (1, 2, 3…) used to join tables</td>
+</tr>
+<tr>
+  <td>ETL</td>
+  <td>Extract (read) → Transform (find keys) → Load (insert)</td>
+</tr>
+<tr>
+  <td>Staging</td>
+  <td>A waiting table before data enters the warehouse</td>
+</tr>
+<tr>
+  <td>OLAP</td>
+  <td>Viewing the same numbers at different levels and angles</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="how-we-did-it">How we did it</h2>
+<figure><div class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 678" role="img" aria-label="Parts B, C, F: warehouse, loading and OLAP"><title>Parts B, C, F: warehouse, loading and OLAP</title><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--d-mute,#63635e)"/></marker></defs><rect x="20" y="16" width="560" height="58" rx="9" style="fill:var(--d-box,#ffffff);stroke:var(--d-line,#c9c8c2);stroke-width:1.5"/><text x="300.0" y="40" text-anchor="middle" style="fill:var(--d-ink,#21201c);font:600 15px Inter,Segoe UI,sans-serif">Clean file from Part A</text><text x="300.0" y="59" text-anchor="middle" style="fill:var(--d-mute,#63635e);font:400 12.5px Inter,Segoe UI,sans-serif">61,737 completed inspections</text><line x1="300.0" y1="74" x2="300.0" y2="98" marker-end="url(#ah)" style="stroke:var(--d-mute,#63635e);stroke-width:1.5"/><rect x="20" y="100" width="560" height="58" rx="9" style="fill:var(--d-tint,#eaf0fd);stroke:var(--d-acc,#2f5bd3);stroke-width:1.5"/><text x="300.0" y="124" text-anchor="middle" style="fill:var(--d-ink,#21201c);font:600 15px Inter,Segoe UI,sans-serif">Design the star schema</text><text x="300.0" y="143" text-anchor="middle" style="fill:var(--d-mute,#63635e);font:400 12.5px Inter,Segoe UI,sans-serif">1 fact table (one inspection per row) + 5 dimension tables</text><line x1="300.0" y1="158" x2="300.0" y2="182" marker-end="url(#ah)" style="stroke:var(--d-mute,#63635e);stroke-width:1.5"/><rect x="20" y="184" width="560" height="58" rx="9" style="fill:var(--d-tint,#eaf0fd);stroke:var(--d-acc,#2f5bd3);stroke-width:1.5"/><text x="300.0" y="208" text-anchor="middle" style="fill:var(--d-ink,#21201c);font:600 15px Inter,Segoe UI,sans-serif">Staging</text><text x="300.0" y="227" text-anchor="middle" style="fill:var(--d-mute,#63635e);font:400 12.5px Inter,Segoe UI,sans-serif">COPY the rows into a waiting table</text><line x1="300.0" y1="242" x2="300.0" y2="266" marker-end="url(#ah)" style="stroke:var(--d-mute,#63635e);stroke-width:1.5"/><rect x="20" y="268" width="560" height="58" rx="9" style="fill:var(--d-tint,#eaf0fd);stroke:var(--d-acc,#2f5bd3);stroke-width:1.5"/><text x="300.0" y="292" text-anchor="middle" style="fill:var(--d-ink,#21201c);font:600 15px Inter,Segoe UI,sans-serif">Load procedure</text><text x="300.0" y="311" text-anchor="middle" style="fill:var(--d-mute,#63635e);font:400 12.5px Inter,Segoe UI,sans-serif">add new places, look up keys, insert fact rows</text><line x1="300.0" y1="326" x2="300.0" y2="350" marker-end="url(#ah)" style="stroke:var(--d-mute,#63635e);stroke-width:1.5"/><rect x="20" y="352" width="560" height="58" rx="9" style="fill:var(--d-tint,#eaf0fd);stroke:var(--d-acc,#2f5bd3);stroke-width:1.5"/><text x="300.0" y="376" text-anchor="middle" style="fill:var(--d-ink,#21201c);font:600 15px Inter,Segoe UI,sans-serif">5 checks</text><text x="300.0" y="395" text-anchor="middle" style="fill:var(--d-mute,#63635e);font:400 12.5px Inter,Segoe UI,sans-serif">every check must be 0 (no missing keys, no duplicates …)</text><line x1="300.0" y1="410" x2="300.0" y2="434" marker-end="url(#ah)" style="stroke:var(--d-mute,#63635e);stroke-width:1.5"/><rect x="20" y="436" width="560" height="58" rx="9" style="fill:var(--d-tint2,#e6f4ec);stroke:var(--d-acc2,#1f8a5b);stroke-width:1.5"/><text x="300.0" y="460" text-anchor="middle" style="fill:var(--d-ink,#21201c);font:600 15px Inter,Segoe UI,sans-serif">Initial load + incremental load</text><text x="300.0" y="479" text-anchor="middle" style="fill:var(--d-mute,#63635e);font:400 12.5px Inter,Segoe UI,sans-serif">60,608 rows (2022-Nov 2025) + 1,129 rows (Dec 2025)</text><line x1="300.0" y1="494" x2="300.0" y2="518" marker-end="url(#ah)" style="stroke:var(--d-mute,#63635e);stroke-width:1.5"/><rect x="20" y="520" width="560" height="58" rx="9" style="fill:var(--d-tint,#eaf0fd);stroke:var(--d-acc,#2f5bd3);stroke-width:1.5"/><text x="300.0" y="544" text-anchor="middle" style="fill:var(--d-ink,#21201c);font:600 15px Inter,Segoe UI,sans-serif">OLAP queries</text><text x="300.0" y="563" text-anchor="middle" style="fill:var(--d-mute,#63635e);font:400 12.5px Inter,Segoe UI,sans-serif">roll-up · drill-down · slice · dice · pivot</text><line x1="300.0" y1="578" x2="300.0" y2="602" marker-end="url(#ah)" style="stroke:var(--d-mute,#63635e);stroke-width:1.5"/><rect x="20" y="604" width="560" height="58" rx="9" style="fill:var(--d-tint2,#e6f4ec);stroke:var(--d-acc2,#1f8a5b);stroke-width:1.5"/><text x="300.0" y="628" text-anchor="middle" style="fill:var(--d-ink,#21201c);font:600 15px Inter,Segoe UI,sans-serif">Answers + dashboard</text><text x="300.0" y="647" text-anchor="middle" style="fill:var(--d-mute,#63635e);font:400 12.5px Inter,Segoe UI,sans-serif">10 business questions, 6-page dashboard</text></svg></div></figure>
+<ol>
+<li><strong>Design:</strong> fact table <code>fact_inspection</code> (keys + numbers: violation count, fail 0/1). Dimensions: date, facility, inspection type, result, location.</li>
+<li><strong>Star vs snowflake:</strong> we built both. Star needs 3 joins instead of 9 and was <strong>about 2× faster</strong>, so we chose star.</li>
+<li><strong>Second fact table:</strong> one row per place per year. Two fact tables sharing dimensions = <strong>fact constellation</strong>.</li>
+<li><strong>Load:</strong> rows go into <strong>staging</strong>, then one SQL procedure adds new places and inserts facts with their keys.</li>
+<li><strong>Initial load</strong> (Jan 2022 – Nov 2025) then <strong>incremental load</strong> (only Dec 2025).</li>
+<li><strong>Check:</strong> 5 queries (missing keys, duplicates, lost rows, totals) must all return 0. <strong>Indexes</strong> made searches ~10× faster.</li>
+</ol>
+<h2 id="olap-in-one-table">OLAP in one table</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+  <th>Operation</th>
+  <th>Meaning</th>
+  <th>Our example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Roll-up</td>
+  <td>go up and add up</td>
+  <td>month → quarter → year → total</td>
+</tr>
+<tr>
+  <td>Drill-down</td>
+  <td>go down to detail</td>
+  <td>facility group → type → one restaurant</td>
+</tr>
+<tr>
+  <td>Slice</td>
+  <td>fix one dimension</td>
+  <td>only 2025</td>
+</tr>
+<tr>
+  <td>Dice</td>
+  <td>fix two or more</td>
+  <td>2025 <strong>and</strong> high risk</td>
+</tr>
+<tr>
+  <td>Pivot</td>
+  <td>rows become columns</td>
+  <td>pass, conditional, fail as columns</td>
+</tr>
+</tbody>
+</table></div>
+<p>Roll-up in SQL: <code>GROUP BY ROLLUP (year, quarter)</code> → adds &quot;ALL&quot; rows for the year total.</p>
+<h2 id="what-came-out">What came out</h2>
+<figure><div class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" role="img" aria-label="Star schema: one fact table in the middle, five dimension tables around it"><title>Star schema: one fact table in the middle, five dimension tables around it</title><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--d-mute,#63635e)"/></marker></defs><rect x="250" y="125" width="220" height="110" rx="8" style="fill:var(--d-tint,#eaf0fd);stroke:var(--d-acc,#2f5bd3);stroke-width:1.4"/><text x="360.0" y="163.5" text-anchor="middle" style="fill:var(--d-ink,#21201c);font:600 13px Inter,system-ui,sans-serif">fact_inspection</text><text x="360.0" y="180.5" text-anchor="middle" style="fill:var(--d-mute,#63635e);font:400 11.5px Inter,system-ui,sans-serif">one row = one inspection</text><text x="360.0" y="194.5" text-anchor="middle" style="fill:var(--d-mute,#63635e);font:400 11.5px Inter,system-ui,sans-serif">keys + numbers:</text><text x="360.0" y="208.5" text-anchor="middle" style="fill:var(--d-mute,#63635e);font:400 11.5px Inter,system-ui,sans-serif">violation_count, fail_count, pass_count</text><rect x="20" y="20" width="170" height="58" rx="8" style="fill:var(--d-box,#ffffff);stroke:var(--d-line,#c9c8c2);stroke-width:1.4"/><text x="105.0" y="46.5" text-anchor="middle" style="fill:var(--d-ink,#21201c);font:600 13px Inter,system-ui,sans-serif">dim_date</text><text x="105.0" y="63.5" text-anchor="middle" style="fill:var(--d-mute,#63635e);font:400 11.5px Inter,system-ui,sans-serif">when · 1,826 days</text><rect x="530" y="20" width="170" height="58" rx="8" style="fill:var(--d-box,#ffffff);stroke:var(--d-line,#c9c8c2);stroke-width:1.4"/><text x="615.0" y="46.5" text-anchor="middle" style="fill:var(--d-ink,#21201c);font:600 13px Inter,system-ui,sans-serif">dim_facility</text><text x="615.0" y="63.5" text-anchor="middle" style="fill:var(--d-mute,#63635e);font:400 11.5px Inter,system-ui,sans-serif">which place · 17,084</text><rect x="20" y="280" width="170" height="58" rx="8" style="fill:var(--d-box,#ffffff);stroke:var(--d-line,#c9c8c2);stroke-width:1.4"/><text x="105.0" y="306.5" text-anchor="middle" style="fill:var(--d-ink,#21201c);font:600 13px Inter,system-ui,sans-serif">dim_inspection_type</text><text x="105.0" y="323.5" text-anchor="middle" style="fill:var(--d-mute,#63635e);font:400 11.5px Inter,system-ui,sans-serif">why · 15 types</text><rect x="530" y="280" width="170" height="58" rx="8" style="fill:var(--d-box,#ffffff);stroke:var(--d-line,#c9c8c2);stroke-width:1.4"/><text x="615.0" y="306.5" text-anchor="middle" style="fill:var(--d-ink,#21201c);font:600 13px Inter,system-ui,sans-serif">dim_result</text><text x="615.0" y="323.5" text-anchor="middle" style="fill:var(--d-mute,#63635e);font:400 11.5px Inter,system-ui,sans-serif">Pass / Cond. / Fail</text><rect x="275" y="290" width="170" height="58" rx="8" style="fill:var(--d-box,#ffffff);stroke:var(--d-line,#c9c8c2);stroke-width:1.4"/><text x="360.0" y="316.5" text-anchor="middle" style="fill:var(--d-ink,#21201c);font:600 13px Inter,system-ui,sans-serif">dim_location</text><text x="360.0" y="333.5" text-anchor="middle" style="fill:var(--d-mute,#63635e);font:400 11.5px Inter,system-ui,sans-serif">where · 252 ZIP+area</text><rect x="530" y="150" width="170" height="60" rx="8" style="fill:var(--d-tint2,#e6f4ec);stroke:var(--d-acc2,#1f8a5b);stroke-width:1.4"/><text x="615.0" y="177.5" text-anchor="middle" style="fill:var(--d-ink,#21201c);font:600 13px Inter,system-ui,sans-serif">2nd fact table</text><text x="615.0" y="194.5" text-anchor="middle" style="fill:var(--d-mute,#63635e);font:400 11.5px Inter,system-ui,sans-serif">one place × one year</text><line x1="252.9" y1="125.0" x2="161.5" y2="78.0" marker-end="url(#ah)" style="stroke:var(--d-mute,#63635e);stroke-width:1.6"/><line x1="467.1" y1="125.0" x2="558.5" y2="78.0" marker-end="url(#ah)" style="stroke:var(--d-mute,#63635e);stroke-width:1.6"/><line x1="251.3" y1="235.0" x2="162.3" y2="280.0" marker-end="url(#ah)" style="stroke:var(--d-mute,#63635e);stroke-width:1.6"/><line x1="468.7" y1="235.0" x2="557.7" y2="280.0" marker-end="url(#ah)" style="stroke:var(--d-mute,#63635e);stroke-width:1.6"/><line x1="360.0" y1="235.0" x2="360.0" y2="290.0" marker-end="url(#ah)" style="stroke:var(--d-mute,#63635e);stroke-width:1.6"/><line x1="615.0" y1="150.0" x2="615.0" y2="78.0" marker-end="url(#ah)" style="stroke:var(--d-mute,#63635e);stroke-width:1.6;stroke-dasharray:5 4"/><text x="360" y="44" text-anchor="middle" style="fill:var(--d-mute,#63635e);font:400 11.5px Inter,system-ui,sans-serif">Every dimension has a row 0 = &#x27;Unknown&#x27;,</text><text x="360" y="60" text-anchor="middle" style="fill:var(--d-mute,#63635e);font:400 11.5px Inter,system-ui,sans-serif">so no inspection is ever dropped.</text></svg></div><figcaption><b class="ft">Star schema</b><p>Fact table in the middle (only keys and numbers), five dimensions around it. The green box is the yearly fact table.</p></figcaption></figure>
+<ul>
+<li><strong>Loads:</strong> 60,608 + 1,129 = <strong>61,737</strong> facts; 182 new places in December.</li>
+<li><strong>Checks:</strong> all 5 returned <strong>0</strong> after both loads.</li>
+<li><strong>Roll-up 2025:</strong> Q1 had 4,269 inspections, 21.4% failed.</li>
+<li><strong>Pivot:</strong> passes rose from 8,225 (2022) to 10,380 (2025); fails stayed ~3,500.</li>
+<li><strong>Business answer:</strong> restaurants have the most inspections, but grocery/retail has a higher fail rate (24.9% vs 22.9%).</li>
+</ul>
+<h2 id="how-it-helps">How it helps</h2>
+<ul>
+<li>Any business question = one short query, answered in milliseconds.</li>
+<li>A new month loads in under a second, without rebuilding.</li>
+<li>The checks prove the numbers are complete and correct.</li>
+</ul>
+<h2 id="questions-and-answers">Questions and answers</h2>
+<ol>
+<li><strong>What is a data warehouse?</strong> A database designed for analysis questions over large data.</li>
+<li><strong>Which database?</strong> PostgreSQL.</li>
+<li><strong>What is the grain?</strong> One completed inspection of one place on one date.</li>
+<li><strong>What is in the fact table?</strong> Keys and numbers only: violation count, fail 0/1, pass 0/1.</li>
+<li><strong>What are your dimensions?</strong> Date, facility, inspection type, result, location.</li>
+<li><strong>What is a surrogate key?</strong> A simple number the warehouse gives each dimension row for joins.</li>
+<li><strong>Why a row with key 0?</strong> It means &quot;Unknown&quot;, so rows with missing values are still loaded.</li>
+<li><strong>What is a star schema?</strong> One fact table with dimensions around it.</li>
+<li><strong>Why star, not snowflake?</strong> 3 joins instead of 9, about 2× faster.</li>
+<li><strong>What is a fact constellation?</strong> Two fact tables sharing dimensions.</li>
+<li><strong>What is ETL?</strong> Extract, Transform, Load.</li>
+<li><strong>What is staging?</strong> A waiting table before the warehouse.</li>
+<li><strong>Initial vs incremental load?</strong> First all old data (60,608); later only new data (1,129).</li>
+<li><strong>How do you know loading is correct?</strong> 5 checks, all 0.</li>
+<li><strong>What is an index?</strong> Like a book index; searches got ~10× faster.</li>
+<li><strong>What is OLAP?</strong> Looking at data at different levels: roll-up, drill-down, slice, dice, pivot.</li>
+<li><strong>Roll-up vs drill-down?</strong> Roll-up adds up to a higher level; drill-down goes to more detail.</li>
+<li><strong>Slice vs dice?</strong> Slice fixes one dimension; dice fixes two or more.</li>
+<li><strong>What is pivot?</strong> Turning rows into columns.</li>
+<li><strong>What is in the dashboard?</strong> 6 pages of charts made from the warehouse with Python and Plotly.</li>
+</ol>
+<h2 id="viva-script-about-1-minute">Viva script (about 1 minute)</h2>
+<blockquote>
+<p>I am Omkar. My part is the <strong>data warehouse</strong> and <strong>OLAP</strong>.</p>
+<p>We stored the data in <strong>PostgreSQL</strong> with a <strong>star schema</strong>. The <strong>fact table</strong> has one row per completed inspection: that is our <strong>grain</strong>. Around it are five <strong>dimensions</strong>: date, facility, inspection type, result and location. Star was about twice as fast as snowflake.</p>
+<p>We loaded it with <strong>ETL</strong>: first an <strong>initial load</strong> of 60,608 inspections, then an <strong>incremental load</strong> of 1,129 for December. <strong>Five checks</strong> all returned zero.</p>
+<p>With <strong>OLAP</strong> we did <strong>roll-up</strong> (quarter to year), <strong>drill-down</strong> (group to one restaurant), <strong>slice</strong> (only 2025), <strong>dice</strong> (2025 and high risk) and <strong>pivot</strong> (results as columns). The dashboard shows the same results.</p>
+<p>Vishwaraj will now explain the models.</p>
+</blockquote>
+</main></body></html>

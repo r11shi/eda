@@ -39,6 +39,21 @@ The City of Chicago publishes the result of every food inspection it carries out
 | Citus vs single node | 25 of 25 queries identical; faster from ~500,000 rows |
 | Real-time replay | 3,647 events, 24 of 24 malformed events rejected, ≈1.8 s latency |
 
+## How it helps
+
+| Part | How it helps the city's food-safety team |
+|---|---|
+| Clean data (A) | Fail rates count only real inspections, so every number can be trusted and traced to a written rule. |
+| Warehouse and OLAP (B, C, F) | Any question, from the city total down to one restaurant, is one short query; a new month loads in under a second. |
+| Dashboard (F) | Managers see the results as charts without writing SQL. |
+| Regression (G) | An expected number of violations before the visit helps rank which places to inspect first. |
+| Association rules (H) | Simple triggers such as *10+ violations ⇒ Fail (69%)* support early re-inspections. |
+| Decision tree (I) | Readable yes/no rules flag likely fails; the previous result is the strongest warning sign. |
+| Distributed warehouse (D) | Shows how the same warehouse scales out when the data outgrows one server. |
+| Real-time warehouse (E) | Live monitoring and area alerts within about 2 seconds of an inspection being recorded. |
+
+Main advice: inspect complaint cases first, re-inspect early after 10+ violations, keep the short follow-up cycle after a fail, and use the models to order the work, not to decide results.
+
 ## Technology
 
 | Area | Tools |
@@ -198,6 +213,7 @@ The project runs on Ubuntu (WSL 2 on Windows).
 |---|---|
 | `deliverables/Food_Safety_Analytics_Report.pdf` | the full project report |
 | `deliverables/Food_Safety_Presentation.pptx` | presentation slides |
+| `deliverables/Team_Guides/` | one short guide per team member: method, flowchart, outputs, questions and viva script |
 | `docs/data_dictionary.md` | source and derived columns |
 | `docs/data_quality_report.md` | every cleaning decision with its row count |
 | `docs/olap_operations.md` | OLAP queries, outputs and interpretations |

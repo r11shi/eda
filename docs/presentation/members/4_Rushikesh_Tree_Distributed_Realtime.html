@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>4 Rushikesh Tree Distributed Realtime</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"><style>
+/* Layout: one narrow reading column; figures may run a little wider. */
+:root{--bg:#fdfdfc;--ink:#21201c;--mute:#63635e;--line:#e9e8e4;--code:#f6f6f4;--card:#ffffff;
+ --d-ink:#21201c;--d-mute:#63635e;--d-box:#ffffff;--d-line:#c9c8c2;--d-acc:#2f5bd3;--d-acc2:#1f8a5b;--d-warm:#c2542d;--d-tint:#eaf0fd;--d-tint2:#e6f4ec;--d-tint3:#fbeae4;
+ --sans:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"JetBrains Mono",ui-monospace,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111110;--ink:#eeeeec;--mute:#a1a09a;--line:#2a2a28;--code:#191918;--card:#191918;
+ --d-ink:#eeeeec;--d-mute:#a1a09a;--d-box:#1c1c1b;--d-line:#3a3a37;--d-acc:#7d9bf0;--d-acc2:#5cc28f;--d-warm:#ec8a63;--d-tint:#1c2540;--d-tint2:#16291f;--d-tint3:#33201a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#111110;--ink:#eeeeec;--mute:#a1a09a;--line:#2a2a28;--code:#191918;--card:#191918;
+ --d-ink:#eeeeec;--d-mute:#a1a09a;--d-box:#1c1c1b;--d-line:#3a3a37;--d-acc:#7d9bf0;--d-acc2:#5cc28f;--d-warm:#ec8a63;--d-tint:#1c2540;--d-tint2:#16291f;--d-tint3:#33201a;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 var(--sans);-webkit-font-smoothing:antialiased}
+main{max-width:720px;margin:0 auto;padding-block:64px 120px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main>*{min-width:0}
+h1,h2,h3{text-wrap:balance;letter-spacing:-.01em}
+h1{font-size:22px;font-weight:600;margin:0 0 6px}h1+p{color:var(--mute);margin-top:4px}
+h2{font-size:17px;font-weight:600;margin:64px 0 12px;padding-top:20px;border-top:1px solid var(--line);scroll-margin-top:24px}
+h3{font-size:14.5px;font-weight:600;margin:28px 0 8px}
+p{margin:0 0 16px}strong{font-weight:600}
+a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}a:hover{text-decoration-color:var(--mute)}
+a:focus-visible{outline:2px solid var(--d-acc);outline-offset:2px;border-radius:3px}
+ul,ol{padding-left:20px;margin:0 0 16px}li{margin:4px 0}
+hr{border:0;margin:0}
+blockquote{margin:0 0 16px;padding-left:14px;border-left:2px solid var(--line);color:var(--mute)}
+code{font:13px/1.6 var(--mono);background:var(--code);border:1px solid var(--line);border-radius:5px;padding:1px 5px}
+.cw{overflow-x:auto;margin:0 0 20px;border:1px solid var(--line);border-radius:10px;background:var(--code)}
+pre{margin:0;padding:14px 16px}pre code{background:none;border:0;padding:0;font-size:12.5px;line-height:1.65;white-space:pre}
+.tw{overflow-x:auto;margin:0 0 20px;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}th{font-weight:500;color:var(--mute);background:var(--code)}
+figure{margin:24px 0 28px}
+.fig{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:12px;overflow-x:auto}
+.fig svg{display:block;width:100%;height:auto;min-width:520px}
+.fig img{display:block;width:100%;height:auto;border-radius:6px;background:#fff}
+figcaption{font-size:13.5px;line-height:1.6;color:var(--mute);margin-top:10px}
+figcaption .ft{display:block;color:var(--ink);font-weight:600;margin-bottom:2px}
+figcaption p{margin:0 0 2px}figcaption strong{color:var(--ink);font-weight:600}
+.top{color:var(--mute);font-size:13px;margin-bottom:40px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+main{max-width:760px;padding-block:36px 48px}
+h1{font-size:24px}h2{margin:30px 0 10px;padding-top:12px}
+figure{margin:12px 0 16px}.fig svg{min-width:0;max-height:430px}.fig img{max-height:330px;object-fit:contain}
+blockquote p{margin:0 0 6px}
+@media print{@page{size:A4;margin:14mm 14mm}
+ body{font-size:12.5px}main{padding:0;max-width:none}
+ h2{break-after:avoid}figure,table,.tw,blockquote,li{break-inside:avoid}
+ .fig{border:0;padding:0}}
+</style></head><body><main><div class="top">Food Safety &amp; Restaurant Inspection Analytics · Exploratory Data Analytics (PEC) · Guide: Mrs. Shubhangi Kale</div><h1 id="rushikesh-decision-tree-distributed-and-real-time">Rushikesh: decision tree, distributed and real time</h1>
+<p><strong>Rushikesh Maddewad (202502040037)</strong> · Parts I, D, E · You run the demo and close the presentation.</p>
+<h2 id="the-whole-project-in-5-lines">The whole project in 5 lines</h2>
+<ol>
+<li><strong>Aryan:</strong> we cleaned the Chicago inspection data and explored it with charts.</li>
+<li><strong>Omkar:</strong> we stored it in a data warehouse (star schema) and asked questions with OLAP.</li>
+<li><strong>Vishwaraj:</strong> regression predicts violations; association rules find things that happen together.</li>
+<li><strong>Rushikesh:</strong> decision tree predicts fails; Citus spreads the data over 3 servers; Kafka → Spark → ClickHouse → Grafana shows it live.</li>
+<li><strong>Result:</strong> 23% of inspections fail, falling from 25% to 21%; complaint inspections fail most.</li>
+</ol>
+<h2 id="your-part-in-short">Your part in short</h2>
+<ul>
+<li><strong>Decision tree:</strong> predicts <strong>will this inspection fail?</strong> AUC <strong>0.635</strong>, catches <strong>61%</strong> of fails. Best clue: <strong>previous inspection failed</strong>.</li>
+<li><strong>Distributed (Citus):</strong> same warehouse on <strong>3 servers</strong>, fact table split into <strong>32 shards</strong>. <strong>25 of 25</strong> answers identical to one server.</li>
+<li><strong>Real time:</strong> inspections replayed as live events: <strong>Kafka → Spark → ClickHouse → Grafana</strong>. 3,647 events, all <strong>24 broken</strong> ones caught, ~<strong>1.8 s</strong> delay.</li>
+</ul>
+<h2 id="words-to-know">Words to know</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+  <th>Word</th>
+  <th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Decision tree</td>
+  <td>A model made of yes/no questions</td>
+</tr>
+<tr>
+  <td>Gini index</td>
+  <td>How mixed a group is: 0 = all same, 0.5 = half fail / half pass</td>
+</tr>
+<tr>
+  <td>ROC-AUC</td>
+  <td>How well the model ranks fails above passes (0.5 = random, 1 = perfect)</td>
+</tr>
+<tr>
+  <td>Recall / precision</td>
+  <td>Share of real fails we catch / share of our &quot;fail&quot; warnings that are right</td>
+</tr>
+<tr>
+  <td>Shard</td>
+  <td>One piece of a table stored on one server</td>
+</tr>
+<tr>
+  <td>Coordinator / worker</td>
+  <td>Citus server that receives the query / servers that hold the data</td>
+</tr>
+<tr>
+  <td>Kafka</td>
+  <td>A queue that holds events until they are read</td>
+</tr>
+<tr>
+  <td>Spark Streaming</td>
+  <td>Reads new events every 2 seconds and checks them</td>
+</tr>
+<tr>
+  <td>ClickHouse / Grafana</td>
+  <td>Fast database for live data / live dashboard</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-decision-tree">1. Decision tree</h2>
+<figure><div class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 678" role="img" aria-label="Part I: decision tree method"><title>Part I: decision tree method</title><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--d-mute,#63635e)"/></marker></defs><rect x="20" y="16" width="560" height="58" rx="9" style="fill:var(--d-box,#ffffff);stroke:var(--d-line,#c9c8c2);stroke-width:1.5"/><text x="300.0" y="40" text-anchor="middle" style="fill:var(--d-ink,#21201c);font:600 15px Inter,Segoe UI,sans-serif">Analytics table from the warehouse</text><text x="300.0" y="59" text-anchor="middle" style="fill:var(--d-mute,#63635e);font:400 12.5px Inter,Segoe UI,sans-serif">61,737 inspections</text><line x1="300.0" y1="74" x2="300.0" y2="98" marker-end="url(#ah)" style="stroke:var(--d-mute,#63635e);stroke-width:1.5"/><rect x="20" y="100" width="560" height="58" rx="9" style="fill:var(--d-tint,#eaf0fd);stroke:var(--d-acc,#2f5bd3);stroke-width:1.5"/><text x="300.0" y="124" text-anchor="middle" style="fill:var(--d-ink,#21201c);font:600 15px Inter,Segoe UI,sans-serif">Target: did it fail?</text><text x="300.0" y="143" text-anchor="middle" style="fill:var(--d-mute,#63635e);font:400 12.5px Inter,Segoe UI,sans-serif">1 = Fail, 0 = Pass or Conditional Pass (about 23% fail)</text><line x1="300.0" y1="158" x2="300.0" y2="182" marker-end="url(#ah)" style="stroke:var(--d-mute,#63635e);stroke-width:1.5"/><rect x="20" y="184" width="560" height="58" rx="9" style="fill:var(--d-tint,#eaf0fd);stroke:var(--d-acc,#2f5bd3);stroke-width:1.5"/><text x="300.0" y="208" text-anchor="middle" style="fill:var(--d-ink,#21201c);font:600 15px Inter,Segoe UI,sans-serif">Split by time</text><text x="300.0" y="227" text-anchor="middle" style="fill:var(--d-mute,#63635e);font:400 12.5px Inter,Segoe UI,sans-serif">train 2022-23 · tune on 2024 · test once on 2025</text><line x1="300.0" y1="242" x2="300.0" y2="266" marker-end="url(#ah)" style="stroke:var(--d-mute,#63635e);stroke-width:1.5"/><rect x="20" y="268" width="560" height="58" rx="9" style="fill:var(--d-tint,#eaf0fd);stroke:var(--d-acc,#2f5bd3);stroke-width:1.5"/><text x="300.0" y="292" text-anchor="middle" style="fill:var(--d-ink,#21201c);font:600 15px Inter,Segoe UI,sans-serif">Try 420 settings</text><text x="300.0" y="311" text-anchor="middle" style="fill:var(--d-mute,#63635e);font:400 12.5px Inter,Segoe UI,sans-serif">depth, min split, min leaf, pruning · best ROC-AUC on 2024</text><line x1="300.0" y1="326" x2="300.0" y2="350" marker-end="url(#ah)" style="stroke:var(--d-mute,#63635e);stroke-width:1.5"/><rect x="20" y="352" width="560" height="58" rx="9" style="fill:var(--d-tint,#eaf0fd);stroke:var(--d-acc,#2f5bd3);stroke-width:1.5"/><text x="300.0" y="386" text-anchor="middle" style="fill:var(--d-ink,#21201c);font:600 15px Inter,Segoe UI,sans-serif">Best tree: Gini, depth 8, min 200 per leaf</text><line x1="300.0" y1="410" x2="300.0" y2="434" marker-end="url(#ah)" style="stroke:var(--d-mute,#63635e);stroke-width:1.5"/><rect x="20" y="436" width="560" height="58" rx="9" style="fill:var(--d-tint,#eaf0fd);stroke:var(--d-acc,#2f5bd3);stroke-width:1.5"/><text x="300.0" y="460" text-anchor="middle" style="fill:var(--d-ink,#21201c);font:600 15px Inter,Segoe UI,sans-serif">Choose the cut-off on 2024</text><text x="300.0" y="479" text-anchor="middle" style="fill:var(--d-mute,#63635e);font:400 12.5px Inter,Segoe UI,sans-serif">0.217 instead of 0.5, to catch more fails</text><line x1="300.0" y1="494" x2="300.0" y2="518" marker-end="url(#ah)" style="stroke:var(--d-mute,#63635e);stroke-width:1.5"/><rect x="20" y="520" width="560" height="58" rx="9" style="fill:var(--d-tint2,#e6f4ec);stroke:var(--d-acc2,#1f8a5b);stroke-width:1.5"/><text x="300.0" y="544" text-anchor="middle" style="fill:var(--d-ink,#21201c);font:600 15px Inter,Segoe UI,sans-serif">Retrain on 2022-24, test on 2025</text><text x="300.0" y="563" text-anchor="middle" style="fill:var(--d-mute,#63635e);font:400 12.5px Inter,Segoe UI,sans-serif">AUC 0.635 · catches 61% of fails</text><line x1="300.0" y1="578" x2="300.0" y2="602" marker-end="url(#ah)" style="stroke:var(--d-mute,#63635e);stroke-width:1.5"/><rect x="20" y="604" width="560" height="58" rx="9" style="fill:var(--d-tint,#eaf0fd);stroke:var(--d-acc,#2f5bd3);stroke-width:1.5"/><text x="300.0" y="628" text-anchor="middle" style="fill:var(--d-ink,#21201c);font:600 15px Inter,Segoe UI,sans-serif">Explain it</text><text x="300.0" y="647" text-anchor="middle" style="fill:var(--d-mute,#63635e);font:400 12.5px Inter,Segoe UI,sans-serif">feature importance, Gini by hand, 3 real paths</text></svg></div></figure>
+<ol>
+<li><strong>Target:</strong> Fail = 1, Pass or Conditional = 0 (about 23% fail).</li>
+<li><strong>Split by time:</strong> train 2022-23, tune on 2024, test once on 2025.</li>
+<li><strong>Tried 420 settings</strong>; best on 2024: <strong>Gini, depth 8, at least 200 inspections per leaf</strong>.</li>
+<li><strong>Cut-off 0.217</strong> instead of 0.5: at 0.5 the tree almost never says &quot;fail&quot; (catches 4%).</li>
+<li><strong>Method:</strong> scikit-learn's <code>DecisionTreeClassifier</code>, which is <strong>CART</strong> (binary yes/no splits, Gini).</li>
+</ol>
+<p><strong>How Gini picks the first question:</strong> all training rows: 23.8% fail → Gini <strong>0.363</strong>. Split on &quot;previous result = Fail&quot; → Gini <strong>0.356</strong>. That drop (0.0066) is the biggest of all questions, so it is asked first.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+  <th>Result on 2025</th>
+  <th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>ROC-AUC</td>
+  <td><strong>0.635</strong> (random = 0.5)</td>
+</tr>
+<tr>
+  <td>Recall (fails caught)</td>
+  <td><strong>61%</strong> (2,071 of 3,391)</td>
+</tr>
+<tr>
+  <td>Precision (warnings correct)</td>
+  <td>29%</td>
+</tr>
+<tr>
+  <td>Accuracy</td>
+  <td>60% (lower than &quot;always pass&quot; 79%, but that catches 0 fails)</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Most important inputs:</strong> previous result = Fail, complaint inspection, previous violations, days since last visit.</li>
+<li><strong>Riskiest path:</strong> not a previous fail + complaint + more than 6 previous violations + 147+ days since last visit → <strong>58% fail</strong>.</li>
+</ul>
+<h2 id="2-distributed-warehouse-citus">2. Distributed warehouse (Citus)</h2>
+<figure><div class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 594" role="img" aria-label="Part D: distributed warehouse method"><title>Part D: distributed warehouse method</title><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--d-mute,#63635e)"/></marker></defs><rect x="20" y="16" width="560" height="58" rx="9" style="fill:var(--d-box,#ffffff);stroke:var(--d-line,#c9c8c2);stroke-width:1.5"/><text x="300.0" y="40" text-anchor="middle" style="fill:var(--d-ink,#21201c);font:600 15px Inter,Segoe UI,sans-serif">Start 3 PostgreSQL servers with Citus</text><text x="300.0" y="59" text-anchor="middle" style="fill:var(--d-mute,#63635e);font:400 12.5px Inter,Segoe UI,sans-serif">coordinator 5440 · worker 5441 · worker 5442</text><line x1="300.0" y1="74" x2="300.0" y2="98" marker-end="url(#ah)" style="stroke:var(--d-mute,#63635e);stroke-width:1.5"/><rect x="20" y="100" width="560" height="58" rx="9" style="fill:var(--d-tint,#eaf0fd);stroke:var(--d-acc,#2f5bd3);stroke-width:1.5"/><text x="300.0" y="124" text-anchor="middle" style="fill:var(--d-ink,#21201c);font:600 15px Inter,Segoe UI,sans-serif">Register the workers</text><text x="300.0" y="143" text-anchor="middle" style="fill:var(--d-mute,#63635e);font:400 12.5px Inter,Segoe UI,sans-serif">citus_add_node(&#x27;localhost&#x27;, 5441) …</text><line x1="300.0" y1="158" x2="300.0" y2="182" marker-end="url(#ah)" style="stroke:var(--d-mute,#63635e);stroke-width:1.5"/><rect x="20" y="184" width="560" height="58" rx="9" style="fill:var(--d-tint,#eaf0fd);stroke:var(--d-acc,#2f5bd3);stroke-width:1.5"/><text x="300.0" y="208" text-anchor="middle" style="fill:var(--d-ink,#21201c);font:600 15px Inter,Segoe UI,sans-serif">Choose the distribution key</text><text x="300.0" y="227" text-anchor="middle" style="fill:var(--d-mute,#63635e);font:400 12.5px Inter,Segoe UI,sans-serif">facility_key: 17,084 values, spreads evenly</text><line x1="300.0" y1="242" x2="300.0" y2="266" marker-end="url(#ah)" style="stroke:var(--d-mute,#63635e);stroke-width:1.5"/><rect x="20" y="268" width="560" height="58" rx="9" style="fill:var(--d-tint,#eaf0fd);stroke:var(--d-acc,#2f5bd3);stroke-width:1.5"/><text x="300.0" y="292" text-anchor="middle" style="fill:var(--d-ink,#21201c);font:600 15px Inter,Segoe UI,sans-serif">Small tables -&gt; reference tables</text><text x="300.0" y="311" text-anchor="middle" style="fill:var(--d-mute,#63635e);font:400 12.5px Inter,Segoe UI,sans-serif">a full copy on every worker</text><line x1="300.0" y1="326" x2="300.0" y2="350" marker-end="url(#ah)" style="stroke:var(--d-mute,#63635e);stroke-width:1.5"/><rect x="20" y="352" width="560" height="58" rx="9" style="fill:var(--d-tint,#eaf0fd);stroke:var(--d-acc,#2f5bd3);stroke-width:1.5"/><text x="300.0" y="376" text-anchor="middle" style="fill:var(--d-ink,#21201c);font:600 15px Inter,Segoe UI,sans-serif">Fact table -&gt; distributed table</text><text x="300.0" y="395" text-anchor="middle" style="fill:var(--d-mute,#63635e);font:400 12.5px Inter,Segoe UI,sans-serif">32 shards, 16 on each worker</text><line x1="300.0" y1="410" x2="300.0" y2="434" marker-end="url(#ah)" style="stroke:var(--d-mute,#63635e);stroke-width:1.5"/><rect x="20" y="436" width="560" height="58" rx="9" style="fill:var(--d-tint,#eaf0fd);stroke:var(--d-acc,#2f5bd3);stroke-width:1.5"/><text x="300.0" y="460" text-anchor="middle" style="fill:var(--d-ink,#21201c);font:600 15px Inter,Segoe UI,sans-serif">Run the same 5 queries on 1 server and on Citus</text><text x="300.0" y="479" text-anchor="middle" style="fill:var(--d-mute,#63635e);font:400 12.5px Inter,Segoe UI,sans-serif">61,737 up to 2,000,000 rows</text><line x1="300.0" y1="494" x2="300.0" y2="518" marker-end="url(#ah)" style="stroke:var(--d-mute,#63635e);stroke-width:1.5"/><rect x="20" y="520" width="560" height="58" rx="9" style="fill:var(--d-tint2,#e6f4ec);stroke:var(--d-acc2,#1f8a5b);stroke-width:1.5"/><text x="300.0" y="544" text-anchor="middle" style="fill:var(--d-ink,#21201c);font:600 15px Inter,Segoe UI,sans-serif">Compare</text><text x="300.0" y="563" text-anchor="middle" style="fill:var(--d-mute,#63635e);font:400 12.5px Inter,Segoe UI,sans-serif">25 of 25 answers identical · Citus faster only on big data</text></svg></div></figure>
+<ul>
+<li><strong>3 PostgreSQL servers:</strong> coordinator (5440) + 2 workers (5441, 5442), on one laptop, no Docker.</li>
+<li><strong>Fact table</strong> split by <strong>facility_key</strong> into 32 shards (16 per worker). It spreads evenly; date and location did not.</li>
+<li><strong>Small tables</strong> = <strong>reference tables</strong>: a full copy on every worker, so joins stay local.</li>
+<li><strong>Test:</strong> same 5 queries on 1 server and on Citus, from 61,737 up to 2 million rows.</li>
+<li><strong>Result:</strong> answers <strong>identical (25/25)</strong>. Citus is <strong>slower on small data</strong> (extra coordination), <strong>faster on big data</strong> (at 2 million rows, 4 of 5 queries faster, up to 2×).</li>
+</ul>
+<h2 id="3-real-time-warehouse">3. Real-time warehouse</h2>
+<figure><div class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 426" role="img" aria-label="Part E: real-time method"><title>Part E: real-time method</title><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--d-mute,#63635e)"/></marker></defs><rect x="20" y="16" width="560" height="58" rx="9" style="fill:var(--d-box,#ffffff);stroke:var(--d-line,#c9c8c2);stroke-width:1.5"/><text x="300.0" y="40" text-anchor="middle" style="fill:var(--d-ink,#21201c);font:600 15px Inter,Segoe UI,sans-serif">producer.py</text><text x="300.0" y="59" text-anchor="middle" style="fill:var(--d-mute,#63635e);font:400 12.5px Inter,Segoe UI,sans-serif">replays Oct-Dec 2025: 3,647 inspections, 1 broken test message every 150</text><line x1="300.0" y1="74" x2="300.0" y2="98" marker-end="url(#ah)" style="stroke:var(--d-mute,#63635e);stroke-width:1.5"/><rect x="20" y="100" width="560" height="58" rx="9" style="fill:var(--d-tint,#eaf0fd);stroke:var(--d-acc,#2f5bd3);stroke-width:1.5"/><text x="300.0" y="124" text-anchor="middle" style="fill:var(--d-ink,#21201c);font:600 15px Inter,Segoe UI,sans-serif">Kafka</text><text x="300.0" y="143" text-anchor="middle" style="fill:var(--d-mute,#63635e);font:400 12.5px Inter,Segoe UI,sans-serif">topic food_inspections holds the messages</text><line x1="300.0" y1="158" x2="300.0" y2="182" marker-end="url(#ah)" style="stroke:var(--d-mute,#63635e);stroke-width:1.5"/><rect x="20" y="184" width="560" height="58" rx="9" style="fill:var(--d-tint,#eaf0fd);stroke:var(--d-acc,#2f5bd3);stroke-width:1.5"/><text x="300.0" y="208" text-anchor="middle" style="fill:var(--d-ink,#21201c);font:600 15px Inter,Segoe UI,sans-serif">Spark Structured Streaming</text><text x="300.0" y="227" text-anchor="middle" style="fill:var(--d-mute,#63635e);font:400 12.5px Inter,Segoe UI,sans-serif">every 2 seconds: read, parse JSON, check each event</text><line x1="300.0" y1="242" x2="155.0" y2="266" marker-end="url(#ah)" style="stroke:var(--d-mute,#63635e);stroke-width:1.5"/><line x1="300.0" y1="242" x2="445.0" y2="266" marker-end="url(#ah)" style="stroke:var(--d-mute,#63635e);stroke-width:1.5"/><rect x="20" y="268" width="270.0" height="58" rx="9" style="fill:var(--d-tint2,#e6f4ec);stroke:var(--d-acc2,#1f8a5b);stroke-width:1.5"/><text x="155.0" y="292" text-anchor="middle" style="fill:var(--d-ink,#21201c);font:600 15px Inter,Segoe UI,sans-serif">ClickHouse: inspection_events</text><text x="155.0" y="311" text-anchor="middle" style="fill:var(--d-mute,#63635e);font:400 12.5px Inter,Segoe UI,sans-serif">3,647 valid events + window totals</text><rect x="310.0" y="268" width="270.0" height="58" rx="9" style="fill:var(--d-tint3,#fbeae4);stroke:var(--d-warm,#c2542d);stroke-width:1.5"/><text x="445.0" y="292" text-anchor="middle" style="fill:var(--d-ink,#21201c);font:600 15px Inter,Segoe UI,sans-serif">ClickHouse: invalid_events</text><text x="445.0" y="311" text-anchor="middle" style="fill:var(--d-mute,#63635e);font:400 12.5px Inter,Segoe UI,sans-serif">24 broken events with the reason</text><line x1="155.0" y1="326" x2="300.0" y2="350" marker-end="url(#ah)" style="stroke:var(--d-mute,#63635e);stroke-width:1.5"/><line x1="445.0" y1="326" x2="300.0" y2="350" marker-end="url(#ah)" style="stroke:var(--d-mute,#63635e);stroke-width:1.5"/><rect x="20" y="352" width="560" height="58" rx="9" style="fill:var(--d-tint2,#e6f4ec);stroke:var(--d-acc2,#1f8a5b);stroke-width:1.5"/><text x="300.0" y="376" text-anchor="middle" style="fill:var(--d-ink,#21201c);font:600 15px Inter,Segoe UI,sans-serif">Grafana</text><text x="300.0" y="395" text-anchor="middle" style="fill:var(--d-mute,#63635e);font:400 12.5px Inter,Segoe UI,sans-serif">live dashboard, refreshes every 5 seconds</text></svg></div></figure>
+<ul>
+<li><strong>Producer</strong> replays Oct-Dec 2025 inspections as events (the city has no live feed, so we simulate it), with 1 broken test event every 150.</li>
+<li><strong>Kafka</strong> holds the events. <strong>Spark</strong> reads them every 2 s and checks them.</li>
+<li>Good events → <strong>ClickHouse</strong> <code>inspection_events</code>; broken → <code>invalid_events</code> with the reason.</li>
+<li><strong>Grafana</strong> refreshes every 5 s: inspections, fails, top types, risk, ZIP alerts, pipeline health.</li>
+<li><strong>Result:</strong> 3,647 valid events, <strong>24 of 24</strong> broken caught (8 bad JSON, 8 bad result, 8 bad count), ~1.8 s from send to dashboard.</li>
+</ul>
+<h2 id="how-it-helps">How it helps</h2>
+<ul>
+<li><strong>Tree:</strong> ranks places by fail risk, so inspectors visit the riskiest first.</li>
+<li><strong>Citus:</strong> shows how the warehouse can grow when one server is not enough.</li>
+<li><strong>Real time:</strong> live monitoring and alerts as inspections happen.</li>
+<li><strong>Recommendation:</strong> use the <strong>batch warehouse</strong> as the main system (data is small); add <strong>real time</strong> for live monitoring and <strong>Citus</strong> only when data outgrows one server.</li>
+</ul>
+<h2 id="questions-and-answers">Questions and answers</h2>
+<ol>
+<li><strong>What does the tree predict?</strong> Whether an inspection will fail (yes/no).</li>
+<li><strong>Which method?</strong> CART, through scikit-learn's DecisionTreeClassifier, with the Gini index.</li>
+<li><strong>What is Gini?</strong> How mixed a group is. The tree picks the question that lowers Gini most.</li>
+<li><strong>First question of the tree?</strong> Did the previous inspection fail?</li>
+<li><strong>Why depth 8 and 200 per leaf?</strong> Best score on 2024. Deeper trees memorise the training data (overfitting).</li>
+<li><strong>What is overfitting?</strong> Doing well on training data but badly on new data.</li>
+<li><strong>Why cut-off 0.217?</strong> At 0.5 it catches only 4% of fails; at 0.217 it catches 61%.</li>
+<li><strong>Why is accuracy only 60%?</strong> Saying &quot;pass&quot; always gives 79% but finds no fails. Catching fails matters more.</li>
+<li><strong>What does AUC 0.635 mean?</strong> Better than random (0.5), but not strong.</li>
+<li><strong>Read the confusion matrix.</strong> 2,071 fails caught, 1,320 missed, 5,093 false alarms, 7,568 correct passes.</li>
+<li><strong>What is a distributed database?</strong> One database spread over several servers.</li>
+<li><strong>What does the coordinator do?</strong> Splits the query, sends it to workers, merges the answers.</li>
+<li><strong>Why facility_key as the key?</strong> 17,084 values, rows spread evenly over the 32 shards.</li>
+<li><strong>What is a reference table?</strong> A small table copied to every worker so joins stay local.</li>
+<li><strong>Was Citus faster?</strong> Slower on small data, faster on big data; answers always the same.</li>
+<li><strong>Did you use Docker?</strong> No. Everything runs directly in WSL Ubuntu.</li>
+<li><strong>Why Kafka?</strong> It holds events safely until Spark reads them; nothing is lost.</li>
+<li><strong>What does Spark do?</strong> Every 2 s it reads new events, checks them, writes good and bad ones to ClickHouse.</li>
+<li><strong>Why ClickHouse?</strong> A column database that totals millions of rows very fast, good for live dashboards.</li>
+<li><strong>Is the stream really live?</strong> It is a replay of real 2025 inspections, clearly marked as a simulation.</li>
+</ol>
+<h2 id="viva-script-about-15-minutes">Viva script (about 1.5 minutes)</h2>
+<blockquote>
+<p>I am Rushikesh. My part is the <strong>decision tree</strong>, the <strong>distributed</strong> warehouse and the <strong>real-time</strong> system.</p>
+<p>The <strong>decision tree</strong> predicts whether an inspection <strong>will fail</strong>. It uses <strong>CART with the Gini index</strong>: at each step it asks the yes/no question that makes the groups least mixed. Its first question is <strong>&quot;did the previous inspection fail?&quot;</strong>. We tuned it on 2024 and tested on 2025: <strong>AUC 0.635</strong>, and it catches <strong>61% of fails</strong>.</p>
+<p>For the <strong>distributed</strong> part we used <strong>Citus</strong> on 3 servers. The fact table is split into <strong>32 shards</strong> by facility, and small tables are copied to every server. All <strong>25 test answers were identical</strong>; Citus is slower on small data and faster on big data.</p>
+<p>For <strong>real time</strong>, we replay inspections as events. <strong>Kafka</strong> holds them, <strong>Spark</strong> checks them every 2 seconds, <strong>ClickHouse</strong> stores them and <strong>Grafana</strong> shows them live. All <strong>24 broken events were caught</strong>.</p>
+<p>To conclude: the batch warehouse is enough for this data size; real time and Citus are ready when the city needs them. Thank you.</p>
+</blockquote>
+</main></body></html>

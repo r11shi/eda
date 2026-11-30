@@ -174,10 +174,11 @@ tr:last-child td{border-bottom:0}
 </section>
 
 <!-- ClickHouse -->
-<section id="v-clickhouse">
-  <h1>ClickHouse</h1>
-  <p class="lead">The real-time warehouse on port 8123. Spark writes every good event into <b>food.inspection_events</b> and every bad one into <b>food.invalid_events</b>. Run a query twice during a replay and the counts go up.</p>
-  <div class="console" data-db="clickhouse"></div>
+<section id="v-clickhouse" class="full">
+  <div class="bar"><h2>ClickHouse</h2>
+    <div class="presets" id="ch-presets" style="margin:0"></div><span class="sp"></span>
+    <a class="btn" href="http://localhost:8123/play?user=default" target="_blank">Open in new tab</a></div>
+  <iframe id="ch-frame" data-svc="clickhouse" data-src="http://localhost:8123/play?user=default" title="ClickHouse Play"></iframe>
 </section>
 
 <!-- Documents -->
@@ -274,6 +275,19 @@ document.querySelectorAll(".console").forEach(box => {
   ta.addEventListener("keydown", e => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); run(); } });
   box.run = run;
 });
+
+/* ClickHouse: the real ClickHouse Play screen; a button puts its query in the box and runs it */
+const chFrame = document.getElementById("ch-frame");
+const b64 = s => btoa(String.fromCharCode(...new TextEncoder().encode(s)));
+PRESETS.clickhouse.forEach(([name, sql]) => {
+  const b = document.createElement("button"); b.className = "btn"; b.textContent = name;
+  b.onclick = () => {
+    chFrame.dataset.src = `http://localhost:8123/play?user=default&run=1&t=${Date.now()}#${b64(sql)}`;
+    if (STATUS.clickhouse) chFrame.src = chFrame.dataset.src;
+  };
+  document.getElementById("ch-presets").appendChild(b);
+});
+chFrame.dataset.src = `http://localhost:8123/play?user=default&run=1#${b64(PRESETS.clickhouse[1][1])}`;
 
 /* notebooks */
 const nbs = document.getElementById("nbs"), nbFrame = document.getElementById("nb-frame");
