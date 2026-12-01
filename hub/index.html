@@ -5,105 +5,118 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Food Safety Project Hub</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f7f5ef;--panel:#fffdf8;--ink:#1f1e1a;--mute:#6b6a63;--line:#e6e2d6;--acc:#2847d8;--acc-soft:#e8ecfc;--ok:#1f8a5b;--bad:#c2542d;--code:#f2efe6;
- --sans:Inter,system-ui,"Segoe UI",sans-serif;--serif:"Source Serif 4",Georgia,serif;--mono:"JetBrains Mono",Consolas,monospace;
- --d-ink:#21201c;--d-mute:#63635e;--d-box:#ffffff;--d-line:#c9c8c2;--d-acc:#2f5bd3;--d-acc2:#1f8a5b;--d-warm:#c2542d;--d-tint:#eaf0fd;--d-tint2:#e6f4ec;--d-tint3:#fbeae4}
+:root{--bg:#f3f5fa;--panel:#fff;--ink:#0f172a;--mute:#64748b;--line:#e4e9f2;--acc:#2747a8;--acc2:#4f6fe0;--acc-soft:#eef2ff;--ok:#10b981;--bad:#e11d48;--code:#f6f8fc;
+ --sans:Inter,system-ui,"Segoe UI",sans-serif;--serif:Inter,system-ui,sans-serif;--mono:"JetBrains Mono",Consolas,monospace;--sh:0 1px 2px rgba(15,23,42,.04),0 6px 20px -8px rgba(15,23,42,.08);
+ --d-ink:#0f172a;--d-mute:#64748b;--d-box:#ffffff;--d-line:#cbd5e1;--d-acc:#2747a8;--d-acc2:#059669;--d-warm:#e11d48;--d-tint:#eef2ff;--d-tint2:#e7f8f1;--d-tint3:#fff0f3}
 *{box-sizing:border-box}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.6 var(--sans);-webkit-font-smoothing:antialiased;display:flex}
-/* sidebar */
-nav{width:232px;flex:none;height:100vh;position:sticky;top:0;border-right:1px solid var(--line);background:var(--panel);display:flex;flex-direction:column;padding:20px 12px}
-.brand{padding:0 10px 18px}
-.brand b{display:block;font:600 19px/1.2 var(--serif)}
-.brand span{color:var(--mute);font-size:12px}
-nav .grp{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin:16px 10px 6px}
-nav a{display:flex;align-items:center;gap:9px;padding:7px 10px;border-radius:8px;color:var(--ink);text-decoration:none;font-weight:500}
-nav a:hover{background:var(--code)}
-nav a.on{background:var(--acc-soft);color:var(--acc)}
-nav a i{width:7px;height:7px;border-radius:50%;background:var(--line);flex:none;margin-left:auto}
-nav a i.up{background:var(--ok)}nav a i.down{background:var(--bad)}
-nav .foot{margin-top:auto;font-size:12px;color:var(--mute);padding:10px}
+.ic{flex:none}
+/* sidebar: the presentation's blue */
+body>nav{width:252px;flex:none;height:100vh;position:sticky;top:0;display:flex;flex-direction:column;padding:18px 14px;overflow-y:auto;color:#dbe4ff;
+ background:radial-gradient(120% 60% at 0% 0%,#3557c9 0%,transparent 60%),linear-gradient(180deg,#22409a 0%,#1a2f73 100%)}
+.brand{display:flex;align-items:center;gap:11px;padding:2px 8px 16px}
+.brand .logo{width:38px;height:38px;border-radius:11px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);color:#fff;display:grid;place-items:center;flex:none}
+.brand b{display:block;font:700 15px/1.25 var(--sans);color:#fff}
+.brand span{color:#a9b9ef;font-size:11.5px;line-height:1.35;display:block}
+body>nav .grp{font-size:10.5px;font-weight:600;text-transform:uppercase;letter-spacing:.09em;color:#8ea2e6;margin:18px 10px 6px}
+body>nav a{display:flex;align-items:center;gap:11px;padding:9px 11px;border-radius:11px;color:#dbe4ff;text-decoration:none;font-weight:500;margin-bottom:2px;transition:background .15s}
+body>nav a:hover{background:rgba(255,255,255,.08)}
+body>nav a.on{background:#fff;color:var(--acc);box-shadow:0 6px 16px -6px rgba(0,0,0,.35)}
+body>nav a i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.3);flex:none;margin-left:auto}
+body>nav a i.up{background:#34d399;box-shadow:0 0 0 3px rgba(52,211,153,.2)}body>nav a i.down{background:#fb7185}
+body>nav .foot{margin-top:auto;font-size:12px;color:#a9b9ef;padding:14px 10px 2px;border-top:1px solid rgba(255,255,255,.14);line-height:1.6}
 /* main */
 main{flex:1;min-width:0;height:100vh;overflow:auto}
-section{display:none;padding:28px 32px 48px;max-width:1280px}
-section.on{display:block}
-section.full{max-width:none;padding:0;height:100vh;flex-direction:column}
+section{display:none;padding:30px 34px 52px;max-width:1320px}
+section.on{display:block;animation:in .35s cubic-bezier(.2,.7,.2,1)} @keyframes in{from{opacity:0;transform:translateY(6px)}}
+section.full{max-width:none;padding:0;height:100vh;flex-direction:column;animation:none}
 section.full.on{display:flex}
-.bar{display:flex;align-items:center;gap:12px;padding:12px 20px;border-bottom:1px solid var(--line);background:var(--panel);flex-wrap:wrap}
-.bar h2{margin:0;font:600 18px var(--serif)}
+.bar{display:flex;align-items:center;gap:10px;padding:12px 22px;border-bottom:1px solid var(--line);background:#fff;flex-wrap:wrap}
+.bar h2{margin:0;font:600 17px var(--sans);letter-spacing:-.01em}
 .bar .sp{flex:1}
 iframe{border:0;width:100%;flex:1;background:#fff}
-h1{font:600 30px/1.2 var(--serif);margin:0 0 6px}
-h2{font:600 21px/1.25 var(--serif);margin:0 0 4px}
-h3{font-size:14px;margin:0 0 6px}
-p.lead{color:var(--mute);margin:0 0 22px;max-width:760px}
-.btn{font:500 13px var(--sans);border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:6px 12px;border-radius:8px;cursor:pointer;text-decoration:none;white-space:nowrap}
-.btn:hover{border-color:var(--mute)}
-.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+h1{font:700 28px/1.2 var(--sans);letter-spacing:-.025em;margin:0 0 8px}
+h2{font:600 18px/1.3 var(--sans);letter-spacing:-.01em;margin:0 0 4px}
+h3{font-size:14px;font-weight:600;margin:0 0 8px}
+p.lead{color:var(--mute);margin:0 0 22px;max-width:780px}
+.hero{position:relative;overflow:hidden;border-radius:20px;padding:30px 32px;margin:0 0 28px;color:#fff;
+ background:radial-gradient(80% 120% at 100% 0%,#5b7cfa 0%,transparent 55%),linear-gradient(135deg,#2747a8 0%,#1a2f73 100%);box-shadow:0 20px 40px -20px rgba(39,71,168,.6)}
+.hero h1{color:#fff}.hero p.lead{color:#c9d6ff;margin:0}
+.hero .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.hero .tags span{font-size:12px;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);color:#e6ecff}
+.btn{display:inline-flex;align-items:center;gap:6px;font:500 13px var(--sans);border:1px solid var(--line);background:#fff;color:var(--ink);padding:7px 13px;border-radius:10px;cursor:pointer;text-decoration:none;white-space:nowrap;transition:all .15s}
+.btn:hover{border-color:#b9c6e6;background:#f8faff}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff;box-shadow:0 6px 14px -6px rgba(39,71,168,.7)}
+.btn.pri:hover{background:#1f3b8f}
 .btn:disabled{opacity:.5;cursor:default}
-.grid{display:grid;gap:12px}
-.cards{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
-.card .k{font:600 24px/1.2 var(--serif)}
-.card .l{color:var(--mute);font-size:12.5px}
-.svc{display:flex;align-items:center;gap:10px}
-.dot{width:9px;height:9px;border-radius:50%;background:var(--line);flex:none}
-.dot.up{background:var(--ok)}.dot.down{background:var(--bad)}
+.grid{display:grid;gap:14px}
+.cards{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:var(--sh);transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translateY(-2px);box-shadow:0 12px 28px -12px rgba(39,71,168,.3)}
+.card .t{width:32px;height:32px;border-radius:10px;background:var(--acc-soft);color:var(--acc);display:grid;place-items:center;margin-bottom:12px}
+.card .k{font:700 22px/1.2 var(--sans);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.card .l{color:var(--mute);font-size:12.5px;margin-top:4px}
+.svc{display:flex;align-items:center;gap:12px}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--line);flex:none}
+.dot.up{background:var(--ok);box-shadow:0 0 0 4px rgba(16,185,129,.15)}.dot.down{background:var(--bad);box-shadow:0 0 0 4px rgba(225,29,72,.12)}
 .svc small{color:var(--mute);display:block;font-size:12px}
 .svc a{margin-left:auto}
-.fig{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;margin:6px 0 24px}
+.fig{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;margin:6px 0 24px;box-shadow:var(--sh)}
 .fig img{display:block;width:100%;height:auto}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 @media (max-width:1000px){.two{grid-template-columns:1fr}}
 /* query console */
 .presets{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
-.presets .btn{font-size:12.5px}
-textarea{width:100%;min-height:110px;font:13px/1.55 var(--mono);background:var(--code);border:1px solid var(--line);border-radius:10px;padding:12px;color:var(--ink);resize:vertical}
-textarea:focus{outline:2px solid var(--acc-soft);border-color:var(--acc)}
-.run{display:flex;align-items:center;gap:10px;margin:8px 0 12px}
+.presets .btn{font-size:12.5px;border-radius:999px;padding:5px 12px}
+textarea{width:100%;min-height:120px;font:13px/1.6 var(--mono);background:#0f1b3d;border:1px solid #1e2f63;border-radius:14px;padding:14px 16px;color:#e2e8ff;resize:vertical}
+textarea:focus{outline:3px solid rgba(79,111,224,.35);border-color:var(--acc2)}
+.run{display:flex;align-items:center;gap:10px;margin:10px 0 14px}
 .run .meta{color:var(--mute);font-size:12.5px}
-.note{background:var(--acc-soft);border-radius:10px;padding:10px 14px;margin:0 0 12px;font-size:13.5px}
+.note{background:var(--acc-soft);border:1px solid #dbe3ff;border-radius:12px;padding:11px 15px;margin:0 0 14px;font-size:13.5px;color:#1e2f78}
 .err{color:var(--bad);font:12.5px/1.5 var(--mono);white-space:pre-wrap}
-.tw{overflow:auto;max-height:460px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+.tw{overflow:auto;max-height:480px;border:1px solid var(--line);border-radius:14px;background:#fff;box-shadow:var(--sh)}
 table{border-collapse:collapse;width:100%;font-size:12.5px;font-variant-numeric:tabular-nums}
-th,td{text-align:left;padding:6px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
-th{position:sticky;top:0;background:var(--code);font-weight:600;color:var(--mute)}
+th,td{text-align:left;padding:8px 12px;border-bottom:1px solid #eef1f6;white-space:nowrap}
+th{position:sticky;top:0;background:#f8fafd;font-weight:600;color:var(--mute)}
+tr:hover td{background:#fafbff}
 tr:last-child td{border-bottom:0}
-.live{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
-.live div{font-size:12.5px;color:var(--mute)}.live b{display:block;font:600 20px var(--serif);color:var(--ink)}
+.live{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.live div{font-size:12px;color:var(--mute);background:var(--code);border:1px solid var(--line);border-radius:10px;padding:4px 12px}.live b{display:block;font:700 18px var(--sans);color:var(--acc)}
 .down-msg{margin:40px auto;max-width:520px;text-align:center;color:var(--mute)}
 .nbs{display:flex;gap:6px;flex-wrap:wrap}
-.nbs .btn.on{background:var(--acc-soft);border-color:var(--acc);color:var(--acc)}
+.nbs .btn.on{background:var(--acc);border-color:var(--acc);color:#fff}
 </style>
 </head>
 <body>
 <nav>
-  <div class="brand"><b>Food Safety Analytics</b><span>Project Hub · Exploratory Data Analytics (PEC)</span></div>
-  <a href="#home" data-v="home">Overview</a>
+  <div class="brand"><div class="logo"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c0-8 5-14 15-15c0 10-6 15-14 15"/><path d="M5 19l8-8"/></svg></div><div><b>Food Safety Analytics</b><span>Project Hub · EDA (PEC)</span></div></div>
+  <a href="#home" data-v="home"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg><span>Overview</span></a>
   <div class="grp">Batch</div>
-  <a href="#dashboard" data-v="dashboard">Business dashboard</a>
-  <a href="#warehouse" data-v="warehouse">PostgreSQL warehouse <i data-s="warehouse"></i></a>
-  <a href="#citus" data-v="citus">Citus cluster <i data-s="citus"></i></a>
-  <a href="#notebooks" data-v="notebooks">Notebooks <i data-s="jupyter"></i></a>
+  <a href="#dashboard" data-v="dashboard"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Business dashboard</span></a>
+  <a href="#warehouse" data-v="warehouse"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg><span>PostgreSQL warehouse</span><i data-s="warehouse"></i></a>
+  <a href="#citus" data-v="citus"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M6 16v-4h12v4"/></svg><span>Citus cluster</span><i data-s="citus"></i></a>
+  <a href="#notebooks" data-v="notebooks"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H20v15H5.5A1.5 1.5 0 0 0 4 19.5z"/><path d="M4 19.5A1.5 1.5 0 0 0 5.5 21H20v-3"/><path d="M9 7h7M9 11h5"/></svg><span>Notebooks</span><i data-s="jupyter"></i></a>
   <div class="grp">Real time</div>
-  <a href="#live" data-v="live">Live stream (Grafana) <i data-s="grafana"></i></a>
-  <a href="#clickhouse" data-v="clickhouse">ClickHouse <i data-s="clickhouse"></i></a>
+  <a href="#live" data-v="live"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 8-6-16-3 8H2"/></svg><span>Live stream (Grafana)</span><i data-s="grafana"></i></a>
+  <a href="#clickhouse" data-v="clickhouse"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4v16M9 4v16M13 4v16M17 4v16"/><path d="M21 10v4"/></svg><span>ClickHouse</span><i data-s="clickhouse"></i></a>
   <div class="grp">Documents</div>
-  <a href="#slides" data-v="slides">Slides</a>
-  <a href="#report" data-v="report">Report</a>
-  <a href="#guide" data-v="guide">Presentation guide</a>
+  <a href="#slides" data-v="slides"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4M8 20h8"/></svg><span>Slides</span></a>
+  <a href="#report" data-v="report"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg><span>Report</span></a>
+  <a href="#guide" data-v="guide"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.5V14M12 17h.01"/></svg><span>Presentation guide</span></a>
   <div class="foot">Aryan Tandale · Omkar Patil<br>Vishwaraj Savairam · Rushikesh Maddewad</div>
 </nav>
 
 <main>
 <!-- Overview -->
 <section id="v-home">
-  <h1>Food Safety &amp; Restaurant Inspection Analytics</h1>
+  <div class="hero"><h1>Food Safety &amp; Restaurant Inspection Analytics</h1>
   <p class="lead">Chicago food inspections, 2022–2025. The data is cleaned, loaded into a star-schema warehouse, analysed with OLAP queries,
   modelled with regression, association rules and a decision tree, spread over a Citus cluster, and streamed live through Kafka, Spark and ClickHouse into Grafana.
   Everything is reachable from the menu on the left.</p>
+  <div class="tags"><span>PostgreSQL star schema</span><span>OLAP</span><span>Regression</span><span>Apriori · FP-Growth</span><span>Decision tree</span><span>Citus</span><span>Kafka · Spark · ClickHouse</span><span>Grafana</span></div></div>
 
   <h2>Servers</h2>
   <p class="lead" style="margin-bottom:12px">Green means running. Start_Project.cmd starts all of them.</p>
@@ -112,14 +125,14 @@ tr:last-child td{border-bottom:0}
   <h2 style="margin-top:28px">Key results</h2>
   <p class="lead" style="margin-bottom:12px">The main numbers from each part.</p>
   <div class="grid cards">
-    <div class="card"><div class="k">73,630</div><div class="l">raw records → 61,737 completed inspections</div></div>
-    <div class="card"><div class="k">24.9% → 21.1%</div><div class="l">yearly fail rate, 2022 to 2025</div></div>
-    <div class="card"><div class="k">60,608 + 1,129</div><div class="l">initial + incremental load, 5 checks all passed</div></div>
-    <div class="card"><div class="k">MAE 2.45</div><div class="l">regression on violations (baseline 2.71)</div></div>
-    <div class="card"><div class="k">69% · lift 3.0</div><div class="l">10+ violations ⇒ Fail (association rule)</div></div>
-    <div class="card"><div class="k">AUC 0.635</div><div class="l">decision tree (Gini), recall 61% for Fail</div></div>
-    <div class="card"><div class="k">25 / 25</div><div class="l">Citus answers identical to one server</div></div>
-    <div class="card"><div class="k">3,647 events</div><div class="l">streamed live, 24 bad records rejected</div></div>
+    <div class="card"><div class="t"><svg class="ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></div><div class="k">73,630</div><div class="l">raw records → 61,737 completed inspections</div></div>
+    <div class="card"><div class="t"><svg class="ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></div><div class="k">24.9% → 21.1%</div><div class="l">yearly fail rate, 2022 to 2025</div></div>
+    <div class="card"><div class="t"><svg class="ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 21h16"/></svg></div><div class="k">60,608 + 1,129</div><div class="l">initial + incremental load, 5 checks all passed</div></div>
+    <div class="card"><div class="t"><svg class="ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></div><div class="k">MAE 2.45</div><div class="l">regression on violations (baseline 2.71)</div></div>
+    <div class="card"><div class="t"><svg class="ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></div><div class="k">69% · lift 3.0</div><div class="l">10+ violations ⇒ Fail (association rule)</div></div>
+    <div class="card"><div class="t"><svg class="ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="19" r="2"/><path d="M12 7v4M6 17v-3h12v3"/></svg></div><div class="k">AUC 0.635</div><div class="l">decision tree (Gini), recall 61% for Fail</div></div>
+    <div class="card"><div class="t"><svg class="ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg></div><div class="k">25 / 25</div><div class="l">Citus answers identical to one server</div></div>
+    <div class="card"><div class="t"><svg class="ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 8-6-16-3 8H2"/></svg></div><div class="k">3,647 events</div><div class="l">streamed live, 24 bad records rejected</div></div>
   </div>
 
   <h2 style="margin-top:28px">How the data flows</h2>
